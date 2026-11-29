@@ -985,5 +985,141 @@ loadPS2Index();
 syncCartUI();
 render();
 </script>
+
+<script>
+(function () {
+  var X360_DIRECT_COVERS = {
+    "halo: combat evolved anniversary": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%20-%20Combat%20Evolved%20Anniversary%20(USA).png",
+    "halo combat evolved anniversary": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%20-%20Combat%20Evolved%20Anniversary%20(USA).png",
+    "halo 3: odst": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%203%20-%20ODST%20(USA).png",
+    "halo 3 odst": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%203%20-%20ODST%20(USA).png",
+    "gears of war": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Gears%20of%20War%20(USA).png",
+    "gears of war 2": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Gears%20of%20War%202%20(USA).png",
+    "gears of war 3": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Gears%20of%20War%203%20(USA).png",
+    "halo 3": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%203%20(USA).png",
+    "halo reach": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%20-%20Reach%20(USA).png",
+    "halo 4": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Halo%204%20(USA).png",
+    "gta iv": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Grand%20Theft%20Auto%20IV%20(USA).png",
+    "gta v": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Grand%20Theft%20Auto%20V%20(USA).png",
+    "gta: san andreas": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Grand%20Theft%20Auto%20-%20San%20Andreas%20(USA).png",
+    "grand theft auto san andreas": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Grand%20Theft%20Auto%20-%20San%20Andreas%20(USA).png",
+    "red dead redemption": "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/Red%20Dead%20Redemption%20(USA).png"
+  };
+
+  function cleanGameKey(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function buildXboxUrls(gameName) {
+    var base = String(gameName || "").replace(/\s*\([^)]*\)/g, "").trim();
+    var variants = [
+      base,
+      base.replace(/:/g, " -"),
+      base.replace(/\bII\b/g, "2").replace(/\bIII\b/g, "3").replace(/\bIV\b/g, "4"),
+      base.replace(/:/g, " -").replace(/\bII\b/g, "2").replace(/\bIII\b/g, "3").replace(/\bIV\b/g, "4")
+    ];
+    var regions = [" (USA)", " (Europe)", " (World)", ""];
+    var urls = [];
+    var seen = {};
+
+    var k = cleanGameKey(gameName);
+    if (X360_DIRECT_COVERS[k]) {
+      urls.push(X360_DIRECT_COVERS[k]);
+      seen[X360_DIRECT_COVERS[k]] = 1;
+    }
+
+    variants.forEach(function (v) {
+      regions.forEach(function (reg) {
+        var file = (v + reg).replace(/&/g, "_").replace(/[\/:*?"<>|]/g, "_") + ".png";
+        var u1 = "https://thumbnails.libretro.com/Microsoft%20-%20Xbox%20360/Named_Boxarts/" + encodeURIComponent(file);
+        var u2 = "https://raw.githubusercontent.com/libretro-thumbnails/Microsoft_-_Xbox_360/master/Named_Boxarts/" + encodeURIComponent(file);
+        if (!seen[u1]) { seen[u1] = 1; urls.push(u1); }
+        if (!seen[u2]) { seen[u2] = 1; urls.push(u2); }
+      });
+    });
+
+    return urls;
+  }
+
+  function applyXboxCover(card) {
+    if (!card || !card.classList.contains("xbox")) return;
+    if (card.dataset.x360Fixed === "1") return;
+    card.dataset.x360Fixed = "1";
+
+    var titleEl = card.querySelector(".t");
+    var gameName = titleEl ? titleEl.textContent.trim() : "";
+    if (!gameName) return;
+
+    var urls = buildXboxUrls(gameName);
+    var idx = 0;
+
+    function testNext() {
+      if (idx >= urls.length) return;
+      var src = urls[idx++];
+      var probe = new Image();
+      probe.referrerPolicy = "no-referrer";
+      probe.decoding = "async";
+      probe.onload = function () {
+        if (probe.naturalWidth > 30 && probe.naturalHeight > 30) {
+          var img = card.querySelector("img");
+          if (!img) {
+            img = document.createElement("img");
+            img.decoding = "async";
+            card.insertBefore(img, card.firstChild);
+          }
+          img.referrerPolicy = "no-referrer";
+          img.alt = gameName;
+          img.src = src;
+          card.classList.remove("noimg");
+        } else {
+          testNext();
+        }
+      };
+      probe.onerror = testNext;
+      probe.src = src;
+    }
+
+    var currentImg = card.querySelector("img");
+    if (!currentImg || !currentImg.complete || currentImg.naturalWidth === 0 || card.classList.contains("noimg")) {
+      testNext();
+    } else {
+      currentImg.addEventListener("error", function () {
+        card.dataset.x360Fixed = "0";
+        applyXboxCover(card);
+      }, { once: true });
+    }
+  }
+
+  function scanCards() {
+    document.querySelectorAll(".card.xbox").forEach(applyXboxCover);
+  }
+
+  scanCards();
+  setTimeout(scanCards, 1200);
+  setTimeout(scanCards, 3000);
+
+  var mo = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var added = mutations[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var node = added[j];
+        if (node.nodeType === 1) {
+          if (node.matches && node.matches(".card.xbox")) applyXboxCover(node);
+          if (node.querySelectorAll) node.querySelectorAll(".card.xbox").forEach(applyXboxCover);
+        }
+      }
+    }
+  });
+
+  if (document.body) {
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
