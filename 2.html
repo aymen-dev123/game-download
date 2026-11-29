@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شحن ألعاب Xbox 360 و PS2 — أكثر من 2000 لعبة</title>
+<meta property="og:title" content="شحن ألعاب Xbox 360 و PS2">
+<meta property="og:description" content="أكثر من 2000 لعبة Xbox 360 و PS2 بالأغلفة — اختر في السلة أو أرسل مباشرة عبر واتساب.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#090f1d;--surface:#111c30;--ink:#f4f7ff;--muted:#a9b6cc;--line:#263650;
+  --accent:#eaf1ff;--on-accent:#101827;--wa:#13b96b;--xbox:#18a84a;--ps:#3478ff;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 12% -8%,rgba(35,105,255,.22),transparent 38%),
+             radial-gradient(ellipse at 92% 4%,rgba(18,185,107,.13),transparent 32%),
+             var(--bg);
+  color:var(--ink);
+  font-family:"Cairo",Tahoma,Arial,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden
+}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 14px 120px}
+h1{
+  font-size:clamp(1.65rem,4vw,2.5rem);
+  font-weight:800;
+  margin:8px 0 4px;
+  line-height:1.25;
+  letter-spacing:-.5px;
+  background:linear-gradient(100deg,#fff,#9bbcff 58%,#70e6b0);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+.sub{color:#b7c5dc;font-size:.95rem;margin:0 0 12px}
+.tools{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  background:rgba(9,15,29,.93);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(116,146,190,.16);
+  border-radius:18px;
+  padding:12px;
+  margin:14px 0 10px;
+  z-index:20;
+  box-shadow:0 10px 28px rgba(0,0,0,.22)
+}
+input[type=search]{
+  width:100%;
+  padding:13px 15px;
+  font:inherit;
+  color:var(--ink);
+  background:#0c1729;
+  border:1px solid #30425f;
+  border-radius:13px
+}
+input[type=search]::placeholder{color:#8293ae}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ps);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin-top:10px}
+.cats{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex:0 0 auto;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:700;
+  color:#e8efff;background:#14223a;border:1px solid #2b3e5c;border-radius:99px;
+  cursor:pointer;transition:background-color .15s ease;white-space:nowrap
+}
+.cat-btn[aria-pressed=true]{background:linear-gradient(110deg,#0e9d5b,#20c77a);color:#fff;border-color:transparent}
+.tab{
+  flex:1;padding:9px 6px;font:inherit;font-weight:700;color:#e8efff;
+  background:#14223a;border:1px solid #2b3e5c;border-radius:10px;cursor:pointer;
+  transition:background-color .15s ease
+}
+.tab[aria-pressed=true]{background:linear-gradient(110deg,#eaf1ff,#b9d1ff);color:#101827;border-color:transparent}
+.count{color:#bdcbe0;font-weight:700;font-size:.9rem;margin:8px 2px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* زر الاختيار العشوائي الجديد */
+.random-btn {
+  background: linear-gradient(110deg, #d97706, #f59e0b);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  width: 100%;
+  transition: transform 0.15s ease, opacity 0.15s;
+}
+.random-btn:active { transform: scale(0.97); }
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:780px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.card{
+  position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
+  background:radial-gradient(circle at 50% 24%,hsl(var(--h),65%,32%),#101a2b 75%);
+  color:#fff;display:flex;align-items:flex-end;
+  border:1.5px solid rgba(255,255,255,.12);
+  box-shadow:0 6px 18px rgba(0,0,0,.24);
+  transform:translateZ(0);
+  content-visibility:auto;
+  contain-intrinsic-size:240px 320px;
+  transition:transform .15s ease,box-shadow .15s ease
+}
+@media(hover:hover){
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.36)}
+}
+.card:active{transform:scale(.985)}
+.card.xbox{border-color:rgba(24,168,74,.55)}
+.card.ps2{border-color:rgba(52,120,255,.55)}
+.card.selected{box-shadow:0 0 0 3px var(--wa),0 6px 16px rgba(26,157,75,.35)!important;border-color:#22c55e!important}
+.card img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center center;background:#080d17
+}
+.card .t{
+  position:relative;width:100%;padding:36px 10px 10px;font-weight:800;font-size:.8rem;line-height:1.25;
+  direction:ltr;text-align:left;background:linear-gradient(transparent,rgba(2,7,17,.96));z-index:2;
+  overflow-wrap:anywhere;word-break:break-word
+}
+.card.noimg{align-items:center;justify-content:center}
+.card.noimg .t{
+  background:none;text-align:center;padding:34px 8px 12px;font-size:.82rem;line-height:1.28;
+  text-shadow:0 2px 6px rgba(0,0,0,.55)
+}
+
+.badge{
+  position:absolute;top:8px;inset-inline-start:8px;font-size:.68rem;font-weight:800;
+  padding:3px 9px;border-radius:99px;background:var(--b);color:#fff;z-index:3;box-shadow:0 2px 4px rgba(0,0,0,.35)
+}
+.xbox .badge{--b:var(--xbox)}.ps2 .badge{--b:var(--ps)}
+
+.card-actions{
+  position:absolute;top:6px;inset-inline-end:6px;display:flex;gap:3px;z-index:4;flex-wrap:wrap;justify-content:flex-end;max-width:74%
+}
+.act-btn{
+  border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 7px;font-family:inherit;font-size:.64rem;font-weight:800;
+  cursor:pointer;color:#fff;background:rgba(17,24,39,.86);
+  box-shadow:0 1px 4px rgba(0,0,0,.35);line-height:1.25
+}
+.act-btn:active{transform:scale(.94)}
+.act-btn.add.active{background:var(--wa);border-color:transparent}
+.act-btn.direct{background:rgba(19,185,107,.92)}
+.act-btn.info{background:rgba(37,99,235,.9)}
+
+.empty{grid-column:1/-1;padding:28px 0;text-align:center;color:var(--muted)}
+.more-wrap{text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.more-btn{padding:11px 22px;font:inherit;font-weight:800;background:#14223a;color:#f4f7ff;border:1px solid #314664;border-radius:10px;cursor:pointer}
+
+.bottom-bar{
+  position:fixed;inset-inline:0;bottom:0;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(8,14,26,.95);backdrop-filter:blur(14px);border-top:1px solid #263650;z-index:30
+}
+.bottom-inner{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.cart-trigger{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#14223a;color:#f4f7ff;border:1.5px solid #314664;
+  padding:11px 14px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer
+}
+.cart-trigger.has-items{border-color:var(--wa);background:rgba(19,185,107,.14)}
+.cart-pill{
+  background:var(--wa);color:#fff;font-size:.82rem;font-weight:800;
+  padding:2px 9px;border-radius:99px;min-width:24px;text-align:center
+}
+.wa-send-btn{
+  background:linear-gradient(110deg,#0d9e5a,#19c978);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;
+  padding:12px 16px;border-radius:12px;white-space:nowrap;border:none;cursor:pointer;font-family:inherit
+}
+
+.drawer-backdrop,.detail-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:center;justify-content:center;padding:14px
+}
+.drawer-backdrop.open,.detail-backdrop.open{display:flex}
+.drawer,.detail-panel{
+  width:100%;max-width:520px;max-height:85vh;background:#111c30;color:var(--ink);
+  border:1px solid #30415e;border-radius:18px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 14px 36px rgba(0,0,0,.4)
+}
+.drawer-head,.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.drawer-head h2,.detail-title{margin:0;font-size:1.1rem;font-weight:800}
+.detail-title{direction:ltr;text-align:left}
+.detail-meta{font-size:.8rem;color:var(--muted);font-weight:700;margin-top:3px}
+.close-btn{background:#0c1729;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-weight:700;cursor:pointer}
+.cart-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:46vh}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:#0c1729;border:1px solid var(--line);border-radius:10px;padding:9px 12px
+}
+.cart-item-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cart-item-name{font-weight:800;font-size:.92rem;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-item-sys{font-size:.75rem;color:var(--muted);font-weight:700}
+.remove-btn{background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.drawer-foot,.detail-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.clear-btn{background:transparent;color:#f87171;border:1px solid #f87171;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+.checkout-wa{flex:1;background:linear-gradient(110deg,#0d9e5a,#19c978);color:#fff;text-decoration:none;text-align:center;padding:12px 16px;border-radius:11px;font-weight:800;font-size:.95rem}
+.detail-story{margin:0;background:#0c1729;border:1px solid #2a3d5b;border-radius:12px;padding:12px;font-size:.92rem;line-height:1.65;color:var(--ink);white-space:pre-line}
+.yt-btn{flex:1;min-width:160px;background:#dc2626;color:#fff;text-decoration:none;text-align:center;padding:11px 14px;border-radius:11px;font-weight:800;font-size:.9rem}
+.toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0c1729;color:#fff;border:1px solid #30425f;
+  padding:8px 16px;border-radius:99px;font-size:.85rem;font-weight:700;z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.35)
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+  <h1>شحن ألعاب Xbox 360 و PS2</h1>
+  <p class="sub">اختار شحال بغيتي من لعبة فـ السلة وعاد صيفطهم كاملين فـ واتساب، ولا ورك "واتساب" على لعبة وحدة مباشرة.</p>
+  
+  <div class="tools">
+    <input type="search" id="q" placeholder="قلب على لعبة (مثلاً: GTA, FIFA, Naruto, Halo)..." aria-label="قلب على لعبة">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-f="all" aria-pressed="true">الكل</button>
+      <button class="tab" data-f="x" aria-pressed="false">Xbox 360</button>
+      <button class="tab" data-f="p" aria-pressed="false">PS2</button>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="تصنيفات الألعاب">
+      <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">كل التصنيفات</button>
+      <button class="cat-btn" type="button" data-cat="action" aria-pressed="false">أكشن</button>
+      <button class="cat-btn" type="button" data-cat="horror" aria-pressed="false">رعب</button>
+      <button class="cat-btn" type="button" data-cat="family" aria-pressed="false">عائلي</button>
+      <button class="cat-btn" type="button" data-cat="multi" aria-pressed="false">مالتي بلاير / بجوج</button>
+      <button class="cat-btn" type="button" data-cat="racing" aria-pressed="false">سباقات</button>
+      <button class="cat-btn" type="button" data-cat="fighting" aria-pressed="false">قتال ومصارعة</button>
+      <button class="cat-btn" type="button" data-cat="adventure" aria-pressed="false">مغامرات وألغاز</button>
+    </div>
+    <!-- زر الاختيار العشوائي -->
+    <button class="random-btn" id="randomPickBtn" type="button">🎲 اختار لي لعبة عشوائية</button>
+  </div>
+  
+  <div class="count">
+    <span id="count"></span>
+    <span>+ سلة | واتساب = طلب فوري</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more-wrap" id="moreWrap" style="display:none">
+    <button class="more-btn" id="moreBtn">عرض المزيد من الألعاب (+60)</button>
+    <button class="more-btn" id="showAllBtn">عرض الكل</button>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="cart-trigger" id="openCartBtn" type="button">
+      <span>🛒 السلة</span>
+      <span class="cart-pill" id="cartCount">0</span>
+    </button>
+    <a class="wa-send-btn" id="mainWaBtn" href="#" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">🛒 الألعاب المختارة (<span id="drawerCount">0</span>)</h2>
+      <button class="close-btn" id="closeCartBtn" type="button">إغلاق ✕</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="drawer-foot">
+      <button class="clear-btn" id="clearCartBtn" type="button">تفريغ السلة</button>
+      <a class="checkout-wa" id="drawerWaBtn" href="#" target="_blank" rel="noopener">صيفط الطلب في واتساب</a>
+    </div>
+  </div>
+</div>
+
+<div class="detail-backdrop" id="detailModal" aria-hidden="true">
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-head">
+      <div>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <div class="detail-meta" id="detailMeta"></div>
+      </div>
+      <button class="close-btn" id="closeDetailBtn" type="button">إغلاق ✕</button>
+    </div>
+    <!-- إضافة صورة اللعبة في نافذة التفاصيل -->
+    <div style="text-align: center; margin-bottom: 10px;">
+      <img id="detailImage" src="" alt="" style="max-height: 200px; border-radius: 12px; border: 1px solid #30415e; display: none;">
+    </div>
+    <p class="detail-story" id="detailStory"></p>
+    <div class="detail-actions">
+      <a class="yt-btn" id="detailYtBtn" href="#" target="_blank" rel="noopener">▶ مشاهدة العرض الدعائي في يوتيوب</a>
+      <button class="wa-send-btn" id="detailAddBtn" type="button">+ إضافة للسلة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var PHONE = "212641262821";
+
+// قائمة ألعاب Xbox 360 كاملة
+var X = ["Halo 3", "Halo Reach", "Halo 4", "Halo Wars", "Halo 3: ODST", "Halo: Combat Evolved Anniversary", "Gears of War", "Gears of War 2", "Gears of War 3", "Gears of War: Judgment", "Call of Duty 2", "Call of Duty 3", "Call of Duty 4: Modern Warfare", "Call of Duty: World at War", "Call of Duty: Modern Warfare 2", "Call of Duty: Black Ops", "Call of Duty: Modern Warfare 3", "Call of Duty: Black Ops II", "Call of Duty: Ghosts", "Call of Duty: Advanced Warfare", "Call of Duty: Black Ops III", "GTA IV", "GTA IV: Episodes from Liberty City", "GTA V", "GTA: San Andreas", "Red Dead Redemption", "Red Dead Redemption: Undead Nightmare", "Bully: Scholarship Edition", "L.A. Noire", "Max Payne 3", "Midnight Club: Los Angeles", "FIFA 07", "FIFA 08", "FIFA 09", "FIFA 10", "FIFA 11", "FIFA 12", "FIFA 13", "FIFA 14", "FIFA 15", "FIFA 16", "FIFA 17", "FIFA 18", "FIFA 19", "FIFA Street", "2010 FIFA World Cup South Africa", "2014 FIFA World Cup Brazil", "PES 6", "PES 2008", "PES 2009", "PES 2010", "PES 2011", "PES 2012", "PES 2013", "PES 2014", "PES 2015", "PES 2016", "PES 2017", "PES 2018", "Forza Motorsport 2", "Forza Motorsport 3", "Forza Motorsport 4", "Forza Horizon", "Forza Horizon 2", "Need for Speed: Most Wanted (2005)", "Need for Speed: Carbon", "Need for Speed: ProStreet", "Need for Speed: Undercover", "Need for Speed: Shift", "Need for Speed: Hot Pursuit", "Shift 2: Unleashed", "Need for Speed: The Run", "Need for Speed: Most Wanted (2012)", "Need for Speed: Rivals", "Burnout Revenge", "Burnout Paradise", "Split/Second", "Blur", "Driver: San Francisco", "Test Drive Unlimited", "Test Drive Unlimited 2", "Project Gotham Racing 3", "Project Gotham Racing 4", "GRID", "GRID 2", "GRID Autosport", "DiRT", "DiRT 2", "DiRT 3", "DiRT Showdown", "F1 2010", "F1 2011", "F1 2012", "F1 2013", "F1 2014", "WRC 3", "WRC 4", "MX vs. ATV Reflex", "Pure", "Fuel", "Ridge Racer 6", "Assassinâs Creed", "Assassinâs Creed II", "Assassinâs Creed: Brotherhood", "Assassinâs Creed: Revelations", "Assassinâs Creed III", "Assassinâs Creed IV: Black Flag", "Assassinâs Creed Rogue", "Batman: Arkham Asylum", "Batman: Arkham City", "Batman: Arkham Origins", "The Elder Scrolls IV: Oblivion", "The Elder Scrolls V: Skyrim", "Fallout 3", "Fallout: New Vegas", "Mass Effect", "Mass Effect 2", "Mass Effect 3", "Dragon Age: Origins", "Dragon Age II", "Dragon Age: Inquisition", "The Witcher 2: Assassins of Kings", "Dark Souls", "Dark Souls II", "Dragon's Dogma: Dark Arisen", "Kingdoms of Amalur: Reckoning", "Fable Anniversary", "Fable II", "Fable III", "Diablo III: Reaper of Souls", "Sacred 2: Fallen Angel", "Risen", "Risen 2: Dark Waters", "Two Worlds II", "Far Cry Instincts Predator", "Far Cry 2", "Far Cry 3", "Far Cry 4", "Crysis", "Crysis 2", "Crysis 3", "BioShock", "BioShock 2", "BioShock Infinite", "Borderlands", "Borderlands 2", "Borderlands: The Pre-Sequel", "Battlefield 2: Modern Combat", "Battlefield: Bad Company", "Battlefield: Bad Company 2", "Battlefield 3", "Battlefield 4", "Battlefield Hardline", "Medal of Honor: Airborne", "Medal of Honor", "Medal of Honor: Warfighter", "Homefront", "Spec Ops: The Line", "Tom Clancy's Rainbow Six: Vegas", "Tom Clancy's Rainbow Six: Vegas 2", "Tom Clancy's Ghost Recon Advanced Warfighter", "Tom Clancy's Ghost Recon Advanced Warfighter 2", "Tom Clancy's Ghost Recon: Future Soldier", "Tom Clancy's Splinter Cell: Double Agent", "Tom Clancy's Splinter Cell: Conviction", "Tom Clancy's Splinter Cell: Blacklist", "Saints Row", "Saints Row 2", "Saints Row: The Third", "Saints Row IV", "Saints Row: Gat out of Hell", "Sleeping Dogs", "Watch Dogs", "Mafia II", "Just Cause", "Just Cause 2", "Mercenaries 2: World in Flames", "The Saboteur", "Crackdown", "Crackdown 2", "Prototype", "Prototype 2", "Red Faction: Guerrilla", "Red Faction: Armageddon", "Dead Island", "Dead Island: Riptide", "Dead Rising", "Dead Rising 2", "Dead Rising 2: Off the Record", "Resident Evil 5", "Resident Evil 6", "Resident Evil: Operation Raccoon City", "Resident Evil: Revelations", "Resident Evil: Revelations 2", "Resident Evil HD Remaster", "Resident Evil 0", "Dead Space", "Dead Space 2", "Dead Space 3", "The Evil Within", "Alien: Isolation", "Silent Hill: Homecoming", "Silent Hill: Downpour", "Silent Hill HD Collection", "Alan Wake", "Alone in the Dark", "F.E.A.R.", "F.E.A.R. 2: Project Origin", "F.E.A.R. 3", "Condemned: Criminal Origins", "Condemned 2: Bloodshot", "Metro 2033", "Metro: Last Light", "Left 4 Dead", "Left 4 Dead 2", "Metal Gear Solid HD Collection", "Metal Gear Solid V: Ground Zeroes", "Metal Gear Solid V: The Phantom Pain", "Metal Gear Rising: Revengeance", "Devil May Cry HD Collection", "Devil May Cry 4", "DmC: Devil May Cry", "Bayonetta", "Ninja Gaiden II", "Ninja Gaiden 3: Razor's Edge", "Dante's Inferno", "Castlevania: Lords of Shadow", "Castlevania: Lords of Shadow 2", "Darksiders", "Darksiders II", "Enslaved: Odyssey to the West", "Remember Me", "Prince of Persia (2008)", "Prince of Persia: The Forgotten Sands", "Tomb Raider: Legend", "Tomb Raider: Anniversary", "Tomb Raider: Underworld", "Tomb Raider (2013)", "Rise of the Tomb Raider", "Hitman: Blood Money", "Hitman HD Trilogy", "Hitman: Absolution", "Dishonored", "Thief", "Deus Ex: Human Revolution", "Mirror's Edge", "Portal 2", "The Orange Box", "Half-Life 2", "Mortal Kombat (2011)", "Mortal Kombat vs. DC Universe", "Injustice: Gods Among Us", "Street Fighter IV", "Super Street Fighter IV: Arcade Edition", "Ultra Street Fighter IV", "Street Fighter X Tekken", "Tekken 6", "Tekken Tag Tournament 2", "Soulcalibur IV", "Soulcalibur V", "Dead or Alive 4", "Dead or Alive 5 Ultimate", "Marvel vs. Capcom 3", "Ultimate Marvel vs. Capcom 3", "BlazBlue: Calamity Trigger", "BlazBlue: Continuum Shift Extend", "Persona 4 Arena Ultimax", "King of Fighters XIII", "Dragon Ball Z: Burst Limit", "Dragon Ball: Raging Blast", "Dragon Ball: Raging Blast 2", "Dragon Ball Z: Ultimate Tenkaichi", "Dragon Ball Z: Battle of Z", "Dragon Ball Xenoverse", "Naruto: Rise of a Ninja", "Naruto: The Broken Bond", "Naruto Shippuden: Ultimate Ninja Storm 2", "Naruto Shippuden: Ultimate Ninja Storm 3", "Naruto Shippuden: Ultimate Ninja Storm Revolution", "WWE SmackDown vs. Raw 2007", "WWE SmackDown vs. Raw 2008", "WWE SmackDown vs. Raw 2009", "WWE SmackDown vs. Raw 2010", "WWE SmackDown vs. Raw 2011", "WWE '12", "WWE '13", "WWE 2K14", "WWE 2K15", "WWE 2K16", "WWE 2K17", "WWE All Stars", "UFC 2009 Undisputed", "UFC Undisputed 2010", "UFC Undisputed 3", "Fight Night Round 3", "Fight Night Round 4", "Fight Night Champion", "EA Sports MMA", "NBA 2K11", "NBA 2K12", "NBA 2K13", "NBA 2K14", "NBA 2K15", "NBA 2K16", "NBA 2K17", "NBA 2K18", "Top Spin 4", "Virtua Tennis 4", "Skate", "Skate 2", "Skate 3", "Tony Hawk's Pro Skater HD", "SSX", "Minecraft", "Terraria", "LEGO Star Wars: The Complete Saga", "LEGO Star Wars III: The Clone Wars", "LEGO Indiana Jones", "LEGO Batman", "LEGO Batman 2: DC Super Heroes", "LEGO Batman 3: Beyond Gotham", "LEGO Harry Potter: Years 1-4", "LEGO Harry Potter: Years 5-7", "LEGO Pirates of the Caribbean", "LEGO The Lord of the Rings", "LEGO The Hobbit", "LEGO Marvel Super Heroes", "LEGO Marvel's Avengers", "LEGO Jurassic World", "Rayman Origins", "Rayman Legends", "Sonic Generations", "Sonic Unleashed", "Sonic & All-Stars Racing Transformed", "Crash of the Titans", "Crash: Mind over Mutant", "The Legend of Spyro: Dawn of the Dragon", "Toy Story 3", "Cars 2", "Kung Fu Panda", "Ice Age: Dawn of the Dinosaurs", "Ben 10 Ultimate Alien: Cosmic Destruction", "The Amazing Spider-Man", "The Amazing Spider-Man 2", "Spider-Man: Shattered Dimensions", "Spider-Man: Web of Shadows", "X-Men Origins: Wolverine", "Deadpool", "Transformers: War for Cybertron", "Transformers: Fall of Cybertron", "Star Wars: The Force Unleashed", "Star Wars: The Force Unleashed II", "Castle Crashers", "Plants vs. Zombies", "Muzzle Flash", "Halo: Combat Evolved", "Need for Speed: Most Wanted", "Kinect Sports Season 2", "Halo 2", "Gears of War: Ultimate Edition", "Forza Horizon 3", "Forza Motorsport 5", "Burnout 3: Takedown", "Assassin's Creed Odyssey", "Tomb Raider: Definitive Edition", "Mortal Kombat XL", "Injustice 2", "Dragon Ball FighterZ", "Naruto Shippuden: Ultimate Ninja Storm 4", "Bioshock Infinite: Burial at Sea", "Left 4 Dead 2: The Passing", "Dark Souls: Prepare to Die Edition", "Dragon Age: Origins - Awakening", "Fallout 3: Broken Steel", "Skyrim: Dragonborn", "Grand Theft Auto: Episodes from Liberty City", "Red Dead Redemption: Game of the Year Edition", "Call of Duty: Black Ops II - Revolution", "Gears of War: Triple Pack", "Halo 3: Mythic", "Need for Speed: Shift 2 Unleashed", "Test Drive: Ferrari Racing Legends", "F1 2013: Classic Edition", "007: Blood Stone", "007: Quantum of Solace", "007 Legends", "50 Cent: Blood on the Sand", "Ace Combat: Assault Horizon", "Ace Combat 6: Fires of Liberation", "Adventure Time: Explore the Dungeon Because I Don't Know!", "Adventure Time: Finn & Jake Investigations", "Adventure Time: The Secret of the Nameless Kingdom", "Afro Samurai", "Air Conflicts: Pacific Carriers", "Air Conflicts: Secret Wars", "Air Conflicts: Vietnam", "Akai Katana", "Alice: Madness Returns", "Alien Breed Trilogy", "Aliens: Colonial Marines", "Aliens vs. Predator", "All-Pro Football 2K8", "Alpha Protocol", "Alvin and the Chipmunks: Chipwrecked", "America's Army: True Soldiers", "Amped 3", "Anarchy Reigns", "Angry Birds Star Wars", "Angry Birds Trilogy", "Apache: Air Assault", "Arcana Heart 3", "Arcania: The Complete Tale", "Armored Core: For Answer", "Armored Core: Verdict Day", "Armored Core 4", "Armored Core V", "Asura's Wrath", "Back to the Future: The Game", "Backbreaker", "Baja: Edge of Control", "Bakugan: Battle Brawlers", "Bakugan: Defenders of the Core", "Band Hero", "Barbie & Her Sisters: Puppy Rescue", "Bass Pro Shops: The Hunt", "Bass Pro Shops: The Strike", "Battleship", "Battlestations: Midway", "Battlestations: Pacific", "The Beatles: Rock Band", "Beautiful Katamari", "Beijing 2008", "Bejeweled 3", "Ben 10: Alien Force: Vilgax Attacks", "Ben 10: Galactic Racing", "Ben 10: Omniverse", "Ben 10: Omniverse 2", "Beowulf: The Game", "The Bigs", "The Bigs 2", "Bionic Commando", "Bionicle Heroes", "Birds of Steel", "BlackSite: Area 51", "Blades of Time", "Bladestorm: The Hundred Years' War", "BlazBlue: Continuum Shift", "Blazing Angels: Squadrons of WWII", "Blazing Angels 2: Secret Missions of WWII", "Blitz: The League", "Blitz: The League II", "Blood Bowl", "Blood Drive", "Blue Dragon", "Bodycount", "Bomberman Act-Zero", "Bound by Flame", "Brave: A Warrior's Tale", "Brink", "Brothers in Arms: Hell's Highway", "Brütal Legend", "Bullet Witch", "Bulletstorm", "The Bureau: XCOM Declassified", "Cabela's African Adventures", "Cabela's Alaskan Adventures", "Cabela's Big Game Hunter", "Cabela's Big Game Hunter: Pro Hunts", "Cabela's Big Game Hunter 2010", "Cabela's Big Game Hunter 2012", "Cabela's Dangerous Hunts 2009", "Cabela's Dangerous Hunts 2011", "Cabela's Dangerous Hunts 2013", "Cabela's Hunting Expeditions", "Cabela's North American Adventures", "Cabela's Outdoor Adventures", "Cabela's Survival: Shadows of Katmai", "Call of Juarez", "Call of Juarez: Bound in Blood", "Call of Juarez: The Cartel", "Captain America: Super Soldier", "Cartoon Network: Punch Time Explosion XL", "Catherine", "Chaotic: Shadow Warriors", "Child of Eden", "Chromehounds", "The Chronicles of Narnia: Prince Caspian", "The Chronicles of Riddick: Assault on Dark Athena", "Clash of the Titans", "Clive Barker's Jericho", "Cloudy with a Chance of Meatballs", "The Club", "Command & Conquer: Red Alert 3", "Command & Conquer 3: Kane's Wrath", "Command & Conquer 3: Tiberium Wars", "Conan", "Conflict: Denied Ops", "Crash Time: Autobahn Pursuit", "Crash Time II", "Crash Time III", "Crash Time 4: The Syndicate", "Crash Time 5: Undercover", "The Crew", "CSI: Crime Scene Investigation: Deadly Intent", "CSI: Crime Scene Investigation: Fatal Conspiracy", "CSI: Crime Scene Investigation: Hard Evidence", "Culdcept Saga", "The Cursed Crusade", "Damage Inc.: Pacific Squadron WWII", "Damnation", "Dance Central", "Dance Central 2", "Dance Central 3", "Lovers in a Dangerous Spacetime", "Overcooked", "Portal", "Gears of War 4", "Outlast", "The Walking Dead: Season One", "The Walking Dead: Season Two", "The Wolf Among Us", "Viva Piñata", "Viva Piñata: Trouble in Paradise", "Banjo-Kazooie: Nuts & Bolts", "Joy Ride Turbo", "Army of Two", "Army of Two: The 40th Day", "Army of Two: The Devil's Cartel", "Splinter Cell: Conviction", "Kane & Lynch: Dead Men", "Kane & Lynch 2: Dog Days", "Lost Planet: Extreme Condition", "Lost Planet 2", "Vanquish", "Binary Domain", "Stranglehold", "Wet", "Alan Wake's American Nightmare", "Alien Breed: Impact", "Alien Breed 2: Assault", "Alien Breed 3: Descent", "Amazing Spider-Man", "Amazing Spider-Man 2", "Arcania: Gothic 4", "Avatar: The Game", "Bionic Commando Rearmed", "Bionic Commando Rearmed 2", "BlazBlue: Chrono Phantasma", "Bomberman: Act Zero", "Brutal Legend", "Call of Juarez Gunslinger", "Cars: Mater-National Championship", "Cars 3: Driven to Win", "Dark Sector", "Dead Island Riptide", "Dead or Alive 5", "Dead or Alive Xtreme 2", "Dead Rising 2: Case Zero", "Dead Rising 2: Case West", "Dead to Rights: Retribution", "Def Jam: Icon", "Diablo III", "Dragon's Dogma", "Duke Nukem Forever", "Dungeon Siege III", "Earth Defense Force 2017", "Earth Defense Force 2025", "Elder Scrolls IV: Oblivion", "Elder Scrolls V: Skyrim", "El Shaddai: Ascension of the Metatron", "Enchanted Arms", "Eternal Sonata", "Far Cry 3 Blood Dragon", "FEAR", "FEAR 2: Project Origin", "FEAR 3", "FIFA 06 Road to FIFA World Cup", "Final Fantasy XI", "Final Fantasy XIII", "Final Fantasy XIII-2", "Lightning Returns: Final Fantasy XIII", "FlatOut: Ultimate Carnage", "Frontlines: Fuel of War", "Full Auto", "Ghost Recon Advanced Warfighter", "Ghost Recon Advanced Warfighter 2", "Ghost Recon: Future Soldier", "GoldenEye 007: Reloaded", "Grand Theft Auto IV", "Grand Theft Auto: San Andreas", "Grand Theft Auto V", "Guilty Gear XX Accent Core Plus", "Guitar Hero II", "Guitar Hero III: Legends of Rock", "Guitar Hero World Tour", "Halo: Reach", "Harry Potter and the Deathly Hallows Part 1", "Harry Potter and the Deathly Hallows Part 2", "Harry Potter and the Half-Blood Prince", "Haze", "Hellboy: The Science of Evil", "Hunted: The Demon's Forge", "Import Tuner Challenge", "Incredible Hulk", "Indiana Jones and the Staff of Kings", "Iron Man", "Iron Man 2", "James Bond 007: Blood Stone", "James Cameron's Avatar", "Jet Set Radio", "Killer is Dead", "Killing Floor", "Kinect Adventures!", "Kinect Sports", "Kinect Sports: Season Two", "Knights Contract", "Kung Fu Panda 2", "LA Noire", "LEGO Batman: The Videogame", "LEGO Indiana Jones: The Original Adventures", "LEGO Indiana Jones 2: The Adventure Continues", "LEGO Lord of the Rings", "LEGO Star Wars II: The Original Trilogy", "Lollipop Chainsaw", "Lost Odyssey", "Lost Planet 3", "Madden NFL 07", "Madden NFL 08", "Madden NFL 09", "Madden NFL 10", "Madden NFL 11", "Madden NFL 12", "Madden NFL 13", "Madden NFL 25", "MagnaCarta 2", "Majin and the Forsaken Kingdom", "Marvel: Ultimate Alliance", "Marvel: Ultimate Alliance 2", "Marvel vs. Capcom 2", "Marvel vs. Capcom 3: Fate of Two Worlds", "Might & Magic: Clash of Heroes", "Minecraft: Xbox 360 Edition", "Monster Madness: Battle for Suburbia", "Mortal Kombat", "MotoGP 06", "MotoGP 07", "MotoGP 08", "MotoGP 09/10", "MotoGP 13", "MotoGP 14", "MotoGP 15", "MX atvs Unleashed", "MX vs. ATV Alive", "MX vs. ATV Supercross", "N3: Ninety-Nine Nights", "N3II: Ninety-Nine Nights II", "Naruto Shippuden: Ultimate Ninja Storm Generations", "NBA 2K6", "NBA 2K7", "NBA 2K8", "NBA 2K9", "NBA 2K10", "NBA Jam", "NBA Live 06", "NBA Live 07", "NBA Live 08", "NBA Live 09", "NBA Live 10", "NCAA Football 07", "NCAA Football 08", "NCAA Football 09", "NCAA Football 10", "NCAA Football 11", "NCAA Football 12", "NCAA Football 13", "NCAA Football 14", "NHL 07", "NHL 08", "NHL 09", "NHL 10", "NHL 11", "NHL 12", "NHL 13", "NHL 14", "NHL 15", "NHL 2K6", "NHL 2K7", "NHL 2K8", "NHL 2K9", "NHL 2K10", "NHL 2K11", "Ninja Blade", "Nier", "Nighty Nine Nights", "Operation Flashpoint: Dragon Rising", "Operation Flashpoint: Red River", "Orange Box", "Overlord", "Overlord II", "Pac-Man and the Ghostly Adventures", "Pac-Man Championship Edition DX+", "Painkiller: Hell & Damnation", "Perfect Dark Zero", "Persona 4 Arena", "Peter Jackson's King Kong", "Phantasy Star Universe", "Plants vs. Zombies: Garden Warfare", "Prince of Persia", "Pro Evolution Soccer", "Puzzle Quest: Challenge of the Warlords", "Quantum of Solace", "Quantum Theory", "Rage", "Rainbow Six: Vegas", "Rainbow Six: Vegas 2", "Rango", "Resident Evil 4", "Resonance of Fate", "Rise of Nightmares", "Risen 3: Titan Lords", "Rock Band", "Rock Band 2", "Rock Band 3", "Rock Revolution", "Rocksmith", "Rocksmith 2014", "Rouge Warrior", "Rumble Roses XX", "Sacred 3", "Samurai Warriors 2", "Samurai Warriors 2: Empires", "SBK-07: Superbike World Championship", "SBK-08: Superbike World Championship", "SBK-09: Superbike World Championship", "SBK X: Superbike World Championship", "Scott Pilgrim vs. the World: The Game", "Section 8", "Section 8: Prejudice", "Sega Rally Revo", "Sega Superstars Tennis", "Shadows of the Damned", "Shaun White Skateboarding", "Shaun White Snowboarding", "Shrek Forever After", "Simpson's Game", "Singularity", "Sonic & Sega All-Stars Racing", "Sonic Free Riders", "Sonic the Hedgehog (2006)", "South Park: The Stick of Truth", "Spider-Man: Edge of Time", "Splinter Cell: Blacklist", "Splinter Cell: Double Agent", "Star Ocean: The Last Hope", "Star Trek", "Star Wars: The Clone Wars: Republic Heroes", "State of Decay", "Stuntman: Ignition", "Super Street Fighter IV", "Supreme Commander", "Supreme Commander 2", "Syndicate", "Tales of Vesperia", "Tenchu Z", "Terminator Salvation", "Tiger Woods PGA Tour 07", "Tiger Woods PGA Tour 08", "Tiger Woods PGA Tour 09", "Tiger Woods PGA Tour 10", "Tiger Woods PGA Tour 11", "Tiger Woods PGA Tour 12", "Tiger Woods PGA Tour 13", "Tiger Woods PGA Tour 14", "TimeShift", "Titanfall", "Tomb Raider", "Tony Hawk's American Wasteland", "Tony Hawk's Project 8", "Tony Hawk's Proving Ground", "Tony Hawk: Ride", "Tony Hawk: Shred", "Top Spin 2", "Top Spin 3", "Torchlight", "Transformers: Dark of the Moon", "Transformers: Revenge of the Fallen", "Transformers: Rise of the Dark Spark", "Tron: Evolution", "Turning Point: Fall of Liberty", "Two Worlds", "UFC Personal Trainer", "Unreal Tournament III", "Up", "Velvet Assassin", "Viking: Battle for Asgard", "Virtua Fighter 5", "Virtua Tennis 3", "Viva Pinata", "Viva Pinata: Trouble in Paradise", "Walking Dead: Season One", "Walking Dead: Season Two", "WALL-E", "Wanted: Weapons of Fate", "Warhammer 40,000: Space Marine", "Warriors: Legends of Troy", "Wheelman", "Wolf Among Us", "Wolfenstein (2009)", "Worms", "Worms 2: Armageddon", "Worms Revolution", "WRC 2", "X-Blades", "XCOM: Enemy Unknown", "XCOM: Enemy Within", "X-Men: Destiny", "Your Shape: Fitness Evolved", "Zumba Fitness", "Zumba Fitness: Rush", "Zumba Fitness World Party", "Ace Combat 6", "Alice Madness Returns", "Aliens vs Predator", "Amazing Spider Man", "Amazing Spider Man 2", "Army of Two The 40th Day", "Army of Two The Devil's Cartel", "Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Revelations", "Assassin's Creed III", "Assassin's Creed IV Black Flag", "Assassin's Creed Rogue", "Batman Arkham Asylum", "Batman Arkham City", "Batman Arkham Origins", "Battlefield Bad Company", "Battlefield Bad Company 2", "BlazBlue Calamity Trigger", "BlazBlue Continuum Shift", "Borderlands The Pre-Sequel", "Brothers in Arms Hell's Highway", "Bully Scholarship Edition", "Call of Duty 4 Modern Warfare", "Call of Duty World at War", "Call of Duty Modern Warfare 2", "Call of Duty Black Ops", "Call of Duty Modern Warfare 3", "Call of Duty Black Ops II", "Call of Duty Ghosts", "Call of Duty Advanced Warfare", "Castlevania Lords of Shadow", "Castlevania Lords of Shadow 2", "Condemned Criminal Origins", "Dead Rising 2 Off the Record", "Deus Ex Human Revolution", "DmC Devil May Cry", "Dragon Age Origins", "Dragon Age Inquisition", "Dragon Ball Raging Blast", "Dragon Ball Raging Blast 2", "Dragon Ball Z Burst Limit", "Dragon Ball Z Ultimate Tenkaichi", "Dragon's Dogma Dark Arisen", "Driver San Francisco", "Elder Scrolls IV Oblivion", "Elder Scrolls V Skyrim", "Enslaved Odyssey to the West", "Fallout New Vegas", "FEAR 2", "Lightning Returns Final Fantasy XIII", "FlatOut Ultimate Carnage", "Frontlines Fuel of War", "Gears of War Judgment", "Ghost Recon Future Soldier", "Grand Theft Auto San Andreas", "Guitar Hero III Legends of Rock", "Halo 3 ODST", "Halo Combat Evolved Anniversary", "Hitman Absolution", "Hitman Blood Money", "Injustice Gods Among Us", "Kane and Lynch Dead Men", "Kane and Lynch 2 Dog Days", "Kingdoms of Amalur Reckoning", "LEGO Batman 2 DC Super Heroes", "LEGO Batman 3 Beyond Gotham", "LEGO Harry Potter Years 1-4", "LEGO Harry Potter Years 5-7", "LEGO Star Wars The Complete Saga", "LEGO Star Wars III The Clone Wars", "Lost Planet Extreme Condition", "Medal of Honor Airborne", "Medal of Honor Warfighter", "Metal Gear Rising Revengeance", "Metal Gear Solid V Ground Zeroes", "Metal Gear Solid V The Phantom Pain", "Metro Last Light", "Midnight Club Los Angeles", "Mortal Kombat vs DC Universe", "MX vs ATV Reflex", "Naruto Rise of a Ninja", "Naruto The Broken Bond", "Naruto Shippuden Ultimate Ninja Storm 2", "Naruto Shippuden Ultimate Ninja Storm 3", "Naruto Shippuden Ultimate Ninja Storm Generations", "Naruto Shippuden Ultimate Ninja Storm Revolution", "Need for Speed Carbon", "Need for Speed Hot Pursuit", "Need for Speed Most Wanted", "Need for Speed Most Wanted 2012", "Need for Speed ProStreet", "Need for Speed Rivals", "Need for Speed Shift", "Need for Speed The Run", "Need for Speed Undercover", "Ninja Gaiden 3 Razor's Edge", "Payday 2", "Prince of Persia The Forgotten Sands", "Red Dead Redemption Undead Nightmare", "Red Faction Armageddon", "Red Faction Guerrilla", "Resident Evil Operation Raccoon City", "Resident Evil Revelations", "Resident Evil Revelations 2", "Risen 2 Dark Waters", "Risen 3 Titan Lords", "Sacred 2 Fallen Angel", "Saints Row The Third", "Saints Row Gat out of Hell", "Shift 2 Unleashed", "Silent Hill Downpour", "Silent Hill Homecoming", "Sonic All-Stars Racing Transformed", "Spec Ops The Line", "Spider-Man Edge of Time", "Spider-Man Shattered Dimensions", "Spider-Man Web of Shadows", "Splinter Cell Blacklist", "Splinter Cell Conviction", "Splinter Cell Double Agent", "Split Second", "Star Ocean The Last Hope", "Star Wars The Force Unleashed", "Star Wars The Force Unleashed II", "The Bureau XCOM Declassified", "The Darkness", "The Darkness II", "The Walking Dead Season One", "The Walking Dead Season Two", "The Witcher 2 Assassins of Kings", "Tomb Raider Legend", "Tomb Raider Underworld", "Transformers Fall of Cybertron", "Transformers War for Cybertron", "Turning Point Fall of Liberty", "Viva Pinata Trouble in Paradise", "Witcher 2", "WWE 12", "WWE 13", "WWE SmackDown vs Raw 2007", "WWE SmackDown vs Raw 2008", "WWE SmackDown vs Raw 2009", "WWE SmackDown vs Raw 2010", "WWE SmackDown vs Raw 2011", "XCOM Enemy Unknown", "XCOM Enemy Within", "X-Men Origins Wolverine", "Xbox 360 Arcade Collection Vol. 1", "Xbox 360 Arcade Collection Vol. 2", "Xbox 360 Arcade Collection Vol. 3", "Xbox 360 Arcade Collection Vol. 4", "Xbox 360 Arcade Collection Vol. 5", "Xbox 360 Arcade Collection Vol. 6", "Xbox 360 Arcade Collection Vol. 7", "Xbox 360 Arcade Collection Vol. 8", "Xbox 360 Arcade Collection Vol. 9", "Xbox 360 Arcade Collection Vol. 10", "Xbox 360 Arcade Collection Vol. 11", "Xbox 360 Arcade Collection Vol. 12", "Xbox 360 Arcade Collection Vol. 13", "Xbox 360 Arcade Collection Vol. 14", "Xbox 360 Arcade Collection Vol. 15", "Xbox 360 Arcade Collection Vol. 16", "Xbox 360 Arcade Collection Vol. 17", "Xbox 360 Arcade Collection Vol. 18", "Xbox 360 Arcade Collection Vol. 19", "Xbox 360 Arcade Collection Vol. 20", "Xbox 360 Arcade Collection Vol. 21", "Xbox 360 Arcade Collection Vol. 22", "Xbox 360 Arcade Collection Vol. 23", "Xbox 360 Arcade Collection Vol. 24", "Xbox 360 Arcade Collection Vol. 25", "Xbox 360 Arcade Collection Vol. 26", "Xbox 360 Arcade Collection Vol. 27", "Xbox 360 Arcade Collection Vol. 28", "Xbox 360 Arcade Collection Vol. 29", "Xbox 360 Arcade Collection Vol. 30", "Xbox 360 Arcade Collection Vol. 31", "50 Cent Bulletproof", "Alone in the Dark Inferno", "Amped 2", "Avatar The Last Airbender The Burning Earth", "Baja Edge of Control HD", "Banjo Kazooie", "Banjo Tooie", "Batman Arkham Collection", "Battlefield 1943", "Bejeweled 2", "Ben 10 Omniverse", "Bioshock 2 Minerva's Den", "Blazing Angels Squadrons of WWII", "BloodRayne Betrayal", "Bomberman Live", "Borderlands 2 Game of the Year", "Brothers in Arms Earned in Blood", "Burnout Crash", "Cabela's Big Game Hunter Pro Hunts", "Call of Duty Black Ops Escalation", "Call of Duty Modern Warfare 2 Resurgence", "Castle of Illusion Starring Mickey Mouse", "Castlevania Symphony of the Night", "Choplifter HD", "Chronicles of Riddick Assault on Dark Athena", "Command and Conquer Red Alert 3", "Condemned 2 Bloodshot", "Contra", "Crazy Taxi", "Crimson Alliance", "Darksiders Warmastered", "Daytona USA", "Dead Rising Case West", "Dead Space Ignition", "Deadliest Warrior Legends", "DeathSpank", "Defense Grid The Awakening", "Deus Ex Human Revolution Director's Cut", "DiRT Rally", "Dishonored Game of the Year", "Doom", "Doom II", "Doom 3 BFG Edition", "Double Dragon Neon", "Dragon Age Origins Ultimate Edition", "Dragon Ball Z Budokai HD Collection", "Duke Nukem 3D", "Dungeon Defenders", "Earthworm Jim HD", "Fable II Game of the Add-On Content", "Feeding Frenzy", "Feeding Frenzy 2", "FIFA 14 World Cup", "Final Fight Double Impact", "Flashback", "Forza Horizon Rally Expansion", "Frogger", "Galaga Legions DX", "Gears of War 2 All Fronts Collection", "Geometry Wars Retro Evolved", "Geometry Wars 2", "Ghostbusters The Video Game", "Golden Axe", "Grand Theft Auto IV The Lost and Damned", "Grand Theft Auto IV The Ballad of Gay Tony", "Guardians of the Galaxy The Telltale Series", "Gunstar Heroes", "Half-Life 2 Episode One", "Half-Life 2 Episode Two", "Halo 3 ODST Campaign", "Hard Corps Uprising", "Harm's Way", "Hell Yeah Wrath of the Dead Rabbit", "Hexic HD", "Hitman Contracts", "Hydro Thunder Hurricane", "I Am Alive", "Insanely Twisted Shadow Planet", "Iron Brigade", "Jet Set Radio HD", "Joe Danger Special Edition", "Joust", "King of Fighters 98 Ultimate Match", "Kingdom Hearts HD 1.5 ReMIX", "Lara Croft and the Guardian of Light", "LEGO Batman The Videogame", "LEGO Star Wars II The Original Trilogy", "Limbo", "Lode Runner", "Lumines Live", "Madden NFL 16", "Madden NFL 17", "Magic The Gathering Duels of the Planeswalkers", "Mahjong", "Mark of the Ninja", "Marvel vs Capcom Origins", "Max Payne", "Max Payne 2 The Fall of Max Payne", "Mega Man 9", "Mega Man 10"];
+
+// قائمة ألعاب PS2 كاملة
+var P = ["GTA III", "GTA: Vice City", "GTA: San Andreas", "GTA: Liberty City Stories", "GTA: Vice City Stories", "God of War", "God of War II", "PES 3", "PES 4", "PES 5", "PES 6", "PES 2008", "PES 2009", "PES 2010", "PES 2011", "PES 2012", "PES 2013", "PES 2014", "FIFA 2004", "FIFA 2005", "FIFA 06", "FIFA 07", "FIFA 08", "FIFA 09", "FIFA 10", "FIFA 11", "FIFA 12", "FIFA 13", "FIFA 14", "FIFA Street", "FIFA Street 2", "2006 FIFA World Cup", "UEFA Champions League 2006-2007", "Tekken Tag Tournament", "Tekken 4", "Tekken 5", "Soulcalibur II", "Soulcalibur III", "Virtua Fighter 4: Evolution", "Dead or Alive 2: Hardcore", "Bloody Roar 3", "Bloody Roar 4", "Marvel vs. Capcom 2", "Capcom vs. SNK 2", "Street Fighter Alpha Anthology", "Street Fighter III: 3rd Strike", "Guilty Gear X2", "The King of Fighters XI", "The King of Fighters 2002 Unlimited Match", "Mortal Kombat: Deadly Alliance", "Mortal Kombat: Deception", "Mortal Kombat: Shaolin Monks", "Mortal Kombat: Armageddon", "WWE SmackDown! Shut Your Mouth", "WWE SmackDown! Here Comes the Pain", "WWE SmackDown! vs. Raw", "WWE SmackDown! vs. Raw 2006", "WWE SmackDown vs. Raw 2007", "WWE SmackDown vs. Raw 2008", "WWE SmackDown vs. Raw 2009", "WWE SmackDown vs. Raw 2010", "WWE SmackDown vs. Raw 2011", "Def Jam Vendetta", "Def Jam: Fight for NY", "Fight Night 2004", "Fight Night Round 2", "Fight Night Round 3", "Need for Speed: Hot Pursuit 2", "Need for Speed: Underground", "Need for Speed: Underground 2", "Need for Speed: Most Wanted", "Need for Speed: Carbon", "Need for Speed: ProStreet", "Need for Speed: Undercover", "Burnout 2: Point of Impact", "Burnout 3: Takedown", "Burnout Revenge", "Burnout Dominator", "Gran Turismo 3: A-Spec", "Gran Turismo 4", "Midnight Club II", "Midnight Club 3: DUB Edition Remix", "Juiced", "Juiced 2: Hot Import Nights", "Driver 3 (Driv3r)", "Driver: Parallel Lines", "The Getaway", "The Getaway: Black Monday", "Crazy Taxi", "OutRun 2006: Coast 2 Coast", "Ridge Racer V", "Auto Modellista", "Test Drive Unlimited", "FlatOut", "FlatOut 2", "Colin McRae Rally 2005", "WRC: Rally Evolved", "Downhill Domination", "MX Unleashed", "SSX Tricky", "SSX 3", "Tony Hawk's Pro Skater 3", "Tony Hawk's Pro Skater 4", "Tony Hawk's Underground", "Tony Hawk's Underground 2", "Tony Hawk's American Wasteland", "NBA Street Vol. 2", "NBA Street V3", "NBA 2K11", "Resident Evil Code: Veronica X", "Resident Evil 4", "Resident Evil Outbreak", "Resident Evil Outbreak File #2", "Resident Evil: Dead Aim", "Silent Hill 2", "Silent Hill 3", "Silent Hill 4: The Room", "Silent Hill: Origins", "Silent Hill: Shattered Memories", "Fatal Frame", "Fatal Frame II: Crimson Butterfly", "Fatal Frame III: The Tormented", "Rule of Rose", "Haunting Ground", "Clock Tower 3", "Siren", "Forbidden Siren 2", "Obscure", "Obscure II", "Alone in the Dark: The New Nightmare", "Cold Fear", "The Suffering", "The Suffering: Ties That Bind", "Manhunt", "Manhunt 2", "Devil May Cry", "Devil May Cry 2", "Devil May Cry 3: Dante's Awakening", "Onimusha: Warlords", "Onimusha 2: Samurai's Destiny", "Onimusha 3: Demon Siege", "Onimusha: Dawn of Dreams", "God Hand", "Chaos Legion", "Rygar: The Legendary Adventure", "Castlevania: Lament of Innocence", "Castlevania: Curse of Darkness", "Genji: Dawn of the Samurai", "Shinobi", "Nightshade", "Tenchu: Wrath of Heaven", "Tenchu: Fatal Shadows", "Metal Gear Solid 2: Sons of Liberty", "Metal Gear Solid 3: Snake Eater", "Tom Clancy's Splinter Cell", "Tom Clancy's Splinter Cell: Pandora Tomorrow", "Tom Clancy's Splinter Cell: Chaos Theory", "Tom Clancy's Splinter Cell: Double Agent", "Hitman 2: Silent Assassin", "Hitman: Contracts", "Hitman: Blood Money", "Syphon Filter: The Omega Strain", "Syphon Filter: Dark Mirror", "Bully (Canis Canem Edit)", "The Warriors", "Max Payne", "Max Payne 2: The Fall of Max Payne", "Scarface: The World Is Yours", "The Godfather: The Game", "True Crime: Streets of LA", "True Crime: New York City", "Mafia", "50 Cent: Bulletproof", "25 to Life", "Reservoir Dogs", "Total Overdose", "Gun", "Red Dead Revolver", "Just Cause", "Mercenaries: Playground of Destruction", "Prince of Persia: The Sands of Time", "Prince of Persia: Warrior Within", "Prince of Persia: The Two Thrones", "Tomb Raider: The Angel of Darkness", "Tomb Raider: Legend", "Tomb Raider: Anniversary", "Tomb Raider: Underworld", "Shadow of the Colossus", "Ico", "Okami", "Beyond Good & Evil", "Psychonauts", "Legacy of Kain: Soul Reaver 2", "Legacy of Kain: Defiance", "Final Fantasy X", "Final Fantasy X-2", "Final Fantasy XII", "Dirge of Cerberus: Final Fantasy VII", "Kingdom Hearts", "Kingdom Hearts II", "Kingdom Hearts Re:Chain of Memories", "Dragon Quest VIII: Journey of the Cursed King", "Persona 3 FES", "Persona 4", "Shin Megami Tensei III: Nocturne", "Dark Cloud", "Dark Cloud 2 (Dark Chronicle)", "Rogue Galaxy", "Disgaea: Hour of Darkness", "Tales of the Abyss", "Tales of Legendia", "Star Ocean: Till the End of Time", "Xenosaga Episode I", "Suikoden III", "Suikoden V", "Odin Sphere", "Valkyrie Profile 2: Silmeria", "Champions of Norrath", "Champions: Return to Arms", "Baldur's Gate: Dark Alliance", "Baldur's Gate: Dark Alliance II", "The Lord of the Rings: The Two Towers", "The Lord of the Rings: The Return of the King", "The Lord of the Rings: The Third Age", "Dragon Ball Z: Budokai", "Dragon Ball Z: Budokai 2", "Dragon Ball Z: Budokai 3", "Dragon Ball Z: Budokai Tenkaichi", "Dragon Ball Z: Budokai Tenkaichi 2", "Dragon Ball Z: Budokai Tenkaichi 3", "Dragon Ball Z: Infinite World", "Super Dragon Ball Z", "Naruto: Ultimate Ninja", "Naruto: Ultimate Ninja 2", "Naruto: Ultimate Ninja 3", "Naruto Shippuden: Ultimate Ninja 4", "Naruto Shippuden: Ultimate Ninja 5", "Naruto: Uzumaki Chronicles", "Naruto: Uzumaki Chronicles 2", "One Piece: Grand Battle!", "One Piece: Grand Adventure", "Bleach: Blade Battlers 2nd", "Yu-Gi-Oh! The Duelists of the Roses", "Yu-Gi-Oh! GX Tag Force Evolution", "Saint Seiya: The Sanctuary", "Saint Seiya: The Hades", "Captain Tsubasa", "Spider-Man", "Spider-Man 2", "Ultimate Spider-Man", "Spider-Man 3", "Spider-Man: Friend or Foe", "Spider-Man: Web of Shadows", "The Incredible Hulk: Ultimate Destruction", "X-Men Legends", "X-Men Legends II: Rise of Apocalypse", "Marvel: Ultimate Alliance", "Marvel: Ultimate Alliance 2", "Batman Begins", "Batman: Vengeance", "Superman Returns", "Teenage Mutant Ninja Turtles", "Teenage Mutant Ninja Turtles 2: Battle Nexus", "Ratchet & Clank", "Ratchet & Clank: Going Commando", "Ratchet & Clank: Up Your Arsenal", "Ratchet: Deadlocked", "Jak and Daxter: The Precursor Legacy", "Jak II", "Jak 3", "Jak X: Combat Racing", "Sly Cooper and the Thievius Raccoonus", "Sly 2: Band of Thieves", "Sly 3: Honor Among Thieves", "Crash Bandicoot: The Wrath of Cortex", "Crash Twinsanity", "Crash Nitro Kart", "Crash Tag Team Racing", "Crash of the Titans", "Crash: Mind over Mutant", "Spyro: Enter the Dragonfly", "Spyro: A Hero's Tail", "The Legend of Spyro: A New Beginning", "Rayman 2: Revolution", "Rayman 3: Hoodlum Havoc", "Sonic Heroes", "Shadow the Hedgehog", "Sonic Unleashed", "Sonic Riders", "Sonic Riders: Zero Gravity", "Klonoa 2: Lunatea's Veil", "Ape Escape 2", "Ape Escape 3", "Pac-Man World 2", "SpongeBob SquarePants: Battle for Bikini Bottom", "The SpongeBob SquarePants Movie", "The Simpsons: Hit & Run", "The Simpsons Game", "Shrek 2", "Toy Story 3", "Cars", "The Incredibles", "Ben 10: Protector of Earth", "Ben 10: Alien Force", "LEGO Star Wars: The Video Game", "LEGO Star Wars II: The Original Trilogy", "LEGO Indiana Jones", "LEGO Batman", "Call of Duty: Finest Hour", "Call of Duty 2: Big Red One", "Call of Duty 3", "Call of Duty: World at War - Final Fronts", "Medal of Honor: Frontline", "Medal of Honor: Rising Sun", "Medal of Honor: European Assault", "Medal of Honor: Vanguard", "Black", "TimeSplitters 2", "TimeSplitters: Future Perfect", "Killzone", "SOCOM U.S. Navy SEALs", "SOCOM II", "SOCOM 3", "Brothers in Arms: Road to Hill 30", "Brothers in Arms: Earned in Blood", "Conflict: Desert Storm", "Conflict: Desert Storm II", "Conflict: Vietnam", "Conflict: Global Terror", "Star Wars: Battlefront", "Star Wars: Battlefront II", "Star Wars Episode III: Revenge of the Sith", "Star Wars: The Force Unleashed", "Half-Life", "Deus Ex: The Conspiracy", "Red Faction", "Red Faction II", "Area 51", "Destroy All Humans!", "Destroy All Humans! 2", "24: The Game", "Peter Jackson's King Kong", "Obscure: The Aftermath", "Contra: Shattered Soldier", "Neo Contra", "Metal Slug Anthology", "ATV Offroad Fury 2", "ATV Offroad Fury 4", "Twisted Metal: Black", "Gran Turismo Concept", "Tekken 5: Dark Resurrection", "Soulcalibur", "Virtua Fighter 4", "Dead or Alive 2", "King of Fighters 2003", "King of Fighters XI", "Naruto Shippuden: Ultimate Ninja 3", "Ratchet & Clank: Size Matters", "Sly 2", "Sly 3", "Spyro: Dawn of the Dragon", "TimeSplitters", "Gran Turismo 4 Prologue", "Tourist Trophy", "Tekken 5: Arcade History", "Soulcalibur III: Arcade Edition", "God of War II: Special Edition", "Devil May Cry 3: Special Edition", "Metal Gear Solid 3: Subsistence", "Final Fantasy X International", "Kingdom Hearts II Final Mix", "Dragon Quest VIII", "Resident Evil 4: Bonus Disc", "Silent Hill 2: Restless Dreams", "Shadow of the Colossus: Special Edition", "Ratchet & Clank: Up Your Arsenal (Special)", "Jak and Daxter: The Lost Frontier", "Sly Cooper: Band of Thieves", "007: Agent Under Fire", "007: Nightfire", "007: Quantum of Solace", "007: From Russia with Love", "18 Wheeler: American Pro Trucker", "Ace Combat 04: Shattered Skies", "Ace Combat 5: The Unsung War", "Ace Combat Zero: The Belkan War", "Activision Anthology", "Adventure of Cookie & Cream", "Aeon Flux", "Aggressive Inline", "AirBlade", "Alias", "Alien Hominid", "Aliens vs. Predator: Extinction", "All-Star Baseball 2002", "All-Star Baseball 2003", "All-Star Baseball 2004", "All-Star Baseball 2005", "Alter Echo", "Altered Beast", "Amplitude", "Animaniacs: The Great Edgar Hunt", "Ape Escape: Pumped & Primed", "Arc the Lad: End of Darkness", "Arc the Lad: Twilight of the Spirits", "Armored Core 2", "Armored Core 2: Another Age", "Armored Core 3", "Armored Core: Nexus", "Armored Core: Nine Breaker", "Armored Core: Last Raven", "Army Men: Air Attack 2", "Army Men: RTS", "Army Men: Sarges War", "Art of Fighting Anthology", "Asterix & Obelix XXL", "Asterix & Obelix XXL 2", "Atelier Iris: Eternal Mana", "Atelier Iris 2: The Azoth of Destiny", "Atelier Iris 3: Grand Phantasm", "ATV Offroad Fury", "ATV Offroad Fury 3", "Avatar: The Last Airbender", "Avatar: The Last Airbender - The Burning Earth", "Backyard Baseball", "Backyard Football", "Backyard Wrestling: Don't Try This at Home", "Backyard Wrestling 2: There Goes the Neighborhood", "Bad Boys: Miami Takedown", "Bard's Tale", "Batman: Rise of Sin Tzu", "Battlefield 2: Modern Combat", "Battle Stadium D.O.N", "Beatmania", "Ben 10: Ultimate Alien: Cosmic Destruction", "Bionicle Heroes", "Black & Bruised", "Blade II", "Blades of Force", "Bleach: Blade Battlers", "Blood Will Tell", "BloodRayne", "BloodRayne 2", "BMX XXX", "Bombastic", "Bouncer", "Bratz: Forever Diamondz", "Bratz: Rock Angelz", "Breeders' Cup", "Buffy the Vampire Slayer: Chaos Bleeds", "Bully", "Burnout", "Bust-A-Bloc", "Buzz! The Hollywood Quiz", "Buzz! The Mega Quiz", "Buzz! The Music Quiz", "Buzz! The Sports Quiz", "Cabela's African Safari", "Cabela's Alaskan Adventures", "Cabela's Big Game Hunter", "Cabela's Dangerous Hunts", "Cabela's Dangerous Hunts 2", "Cabela's Outdoor Adventures", "Capcom Classics Collection Vol. 1", "Capcom Classics Collection Vol. 2", "Capcom Fighting Evolution", "Cars: Mater-National Championship", "Cars Race-O-Rama", "Casper: Spirit Dimensions", "Catwoman", "Charlie and the Chocolate Factory", "Chessmaster", "Chronicles of Narnia: The Lion, the Witch and the Wardrobe", "Chronicles of Narnia: Prince Caspian", "Code Lyoko: Quest for Immortality", "Cold Winter", "Colin McRae Rally 3", "Colin McRae Rally 4", "Combat Elite: WWII Paratroopers", "Cool Boarders 2001", "Crazy Frog Racer", "Crazy Frog Racer 2", "Crimson Sea 2", "Critical Velocity", "Curse: The Eye of Isis", "Cyber Troopers Virtual-On Marz", "Dance Dance Revolution MAX", "Dance Dance Revolution MAX 2", "Dance Dance Revolution Extreme", "Dance Dance Revolution Extreme 2", "Dark Cloud 2", "Darkwatch", "Dave Mirra Freestyle BMX 2", "Dead to Rights", "Dead to Rights II", "Death by Degrees", "Defender", "Delta Force: Black Hawk Down", "Devil Kings", "Digimon Rumble Arena 2", "Digimon World 4", "Digimon World Data Squad", "Dino Stalker", "Disaster Report", "Disgaea 2: Cursed Memories", "Disney Princess: Enchanted Journey", "Disney Sing It", "Disney's Extreme Skate Adventure", "Dog's Life", "Dokapon Kingdom", "Donkey Konga", "Doom Troopers", "Dracula: The Resurrection", "Dragon Ball Z: Sagas", "Drakengard", "Drakengard 2", "Driv3r", "Drome Racers", "Dynasty Warriors 2", "Dynasty Warriors 3", "Dynasty Warriors 4", "Dynasty Warriors 5", "Dynasty Warriors: Gundam 2", "EA Sports Bio", "Ecco the Dolphin: Defender of the Future", "Ed, Edd n Eddy: The Mis-Edventures", "Egg Mania: Eggstreme Madness", "Ephemeral Fantasia", "ESPN NFL 2K5", "ESPN NBA 2K5", "ESPN College Hoops 2K5", "Eternal Ring", "EverGrace", "Evil Dead: A Fistful of Boomstick", "Evil Dead: Regeneration", "Extermination", "F1 2001", "F1 2002", "F1 Career Challenge", "Fahrenheit", "FIFA 2001", "FIFA 2002", "FIFA 2003", "Finding Nemo", "Fire Pro Wrestling Returns", "Flipnic", "Forbidden Siren", "Ford Racing 2", "Ford Racing 3", "Forgotten Realms: Demon Stone", "Freaky Flyers", "Freedom Fighters", "Frogger Beyond", "Frogger's Adventures: The Rescue", "Front Mission 4", "Front Mission 5: Scars of the War", "Fugitive Hunter: War on Terror", "Fullmetal Alchemist and the Broken Angel", "Fullmetal Alchemist 2: Curse of the Crimson Elixir", "Futurama", "Gauntlet: Dark Legacy", "Gauntlet: Seven Sorrows", "Ghost in the Shell: Stand Alone Complex", "Ghost Rider", "Ghosthunter", "Giants: Citizen Kabuto", "Gladius", "Godzilla: Save the Monsters", "Godzilla: Unleashed", "GoldenEye: Rogue Agent", "Grand Theft Auto III", "Grand Theft Auto: Liberty City Stories", "Grand Theft Auto: San Andreas", "Grand Theft Auto: Vice City", "Grand Theft Auto: Vice City Stories", "Grandia II", "Grandia III", "Grandia Xtreme", "Gravity Games Bike: Street Vert Dirt", "Gretzky NHL 2005", "Gretzky NHL 2006", "GrimGrimoire", "Growlanser Generations", "Guilty Gear X", "Guilty Gear Isuka", "Guitar Hero", "Guitar Hero II", "Guitar Hero III: Legends of Rock", "Guitar Hero Encore: Rocks the 80s", "GunGriffon Blaze", "Gundam vs. Zeta Gundam", "Harry Potter and the Chamber of Secrets", "Harry Potter and the Prisoner of Azkaban", "Harry Potter and the Goblet of Fire", "Harry Potter and the Order of the Phoenix", "Harry Potter and the Half-Blood Prince", "Harvest Moon: A Wonderful Life Special Edition", "Harvest Moon: Save the Homeland", "Haven: Call of the King", "Headhunter", "Headhunter: Redemption", "Heracles: Battle with the Gods", "Hot Shots Golf 3", "Hot Shots Golf 4", "Hot Shots Golf Fore!", "Hot Shots Tennis", "Hulk", "Hummer Badlands", "Hunter: The Reckoning: Wayward", "I-Ninja", "Ice Age 2: The Meltdown", "Incredible Hulk: Ultimate Destruction", "Incredibles", "Indiana Jones and the Emperor's Tomb", "Indiana Jones and the Staff of Kings", "Initial D Special Stage", "International Superstar Soccer", "International Superstar Soccer 2", "Iron Man", "James Cameron's Avatar", "Jaws Unleashed", "Jet Li: Rise to Honor", "JoJo's Bizarre Adventure: Golden Wind", "Justice League Heroes", "Kengo: Master of Bushido", "Kessen", "Kessen II", "Kessen III", "King's Field IV", "Knights of the Temple: Infernal Crusade", "Knockout Kings 2001", "Knockout Kings 2002", "KOF 2000", "KOF 2001", "KOF 2002", "KOF 2003", "KOF XI", "KOF Maximum Impact", "Kuon", "Lara Croft Tomb Raider: Legend", "Lara Croft Tomb Raider: Anniversary", "Legacy of Kain: Blood Omen 2", "LEGO Batman: The Videogame", "LEGO Indiana Jones: The Original Adventures", "Lemony Snicket's A Series of Unfortunate Events", "Lethal Skies II", "Lethal Skies: Elite Pilot: Team SW", "Looney Tunes: Acme Arsenal", "Looney Tunes: Back in Action", "Lord of the Rings: The Fellowship of the Ring", "Lord of the Rings: The Two Towers", "Lord of the Rings: The Return of the King", "Lord of the Rings: The Third Age", "Lunar: Dragon Song", "Mad Maestro!", "Madden NFL 2001", "Madden NFL 2002", "Madden NFL 2003", "Madden NFL 2004", "Madden NFL 2005", "Madden NFL 06", "Madden NFL 07", "Madden NFL 08", "Madden NFL 09", "Magic Pengel: The Quest for Color", "MagnaCarta: Tears of Blood", "Mark of Kri", "Marvel Nemesis: Rise of the Imperfects", "Mega Man Anniversary Collection", "Mega Man X7", "Mega Man X8", "Mega Man X Collection", "Metal Arms: Glitch in the System", "Metal Slug 3", "Metal Slug 4", "Metal Slug 5", "Metropolismania", "Metropolismania 2", "Midnight Club", "Midnight Club 3: DUB Edition", "Midway Arcade Treasures", "Midway Arcade Treasures 2", "Midway Arcade Treasures 3", "Minority Report Everybody Runs", "Mission: Impossible - Operation Surma", "MLB 06: The Show", "MLB 07: The Show", "MLB 08: The Show", "MLB 09: The Show", "MLB 10: The Show", "MLB 11: The Show", "Mobile Suit Gundam: Federation vs. Zeon", "Mobile Suit Gundam: Journey to Jaburo", "Mobile Suit Gundam: Zeonic Front", "Mojo!", "Monster House", "Monster Hunter", "Monster Hunter 2", "Monster Rancher 3", "Monster Rancher 4", "Monster Rancher Evo", "MotoGP", "MotoGP 2", "MotoGP 3", "MotoGP 4", "MotorStorm: Arctic Edge", "MS Saga: A New Dawn", "MTV Music Generator 2", "MTV Music Generator 3", "Mummy: The Tomb of the Dragon Emperor", "MVP Baseball 2003", "MVP Baseball 2004", "MVP Baseball 2005", "MVP NCAA Baseball 06", "MVP NCAA Baseball 07", "MX vs. ATV Unleashed", "MX vs. ATV Untamed", "Mystic Heroes", "Namco Museum", "Namco Museum 50th Anniversary", "NASCAR 06: Total Team Control", "NASCAR 07", "NASCAR 08", "NASCAR 09", "NASCAR Thunder 2002", "NASCAR Thunder 2003", "NASCAR Thunder 2004", "NBA 2K2", "NBA 2K3", "NBA 2K4", "NBA 2K5", "NBA 2K6", "NBA 2K7", "NBA 2K8", "NBA 2K9", "NBA 2K10", "NBA 2K12", "NBA Ballers", "NBA Ballers: Phenom", "NBA Hoopz", "NBA Jam", "NBA Live 2001", "NBA Live 2002", "NBA Live 2003", "NBA Live 2004", "NBA Live 2005", "NBA Live 06", "NBA Live 07", "NBA Live 08", "NBA Live 09", "NBA Street", "NCAA Football 2002", "NCAA Football 2003", "NCAA Football 2004", "NCAA Football 2005", "NCAA Football 06", "NCAA Football 07", "NCAA Football 08", "NCAA Football 09", "NHL 2001", "NHL 2002", "NHL 2003", "NHL 2004", "NHL 2005", "NHL 06", "NHL 07", "NHL 08", "NHL 09", "NHL 2K3", "NHL 2K5", "NHL 2K6", "NHL 2K7", "NHL 2K8", "NHL 2K9", "Nicktoons: Battle for Volcano Island", "Nicktoons Unite!", "Nocturne", "Oddworld: Munch's Oddysee", "Oddworld: Stranger's Wrath", "Okage: Shadow King", "Open Season", "Orphen: Scion of Sorcery", "Over the Hedge", "Pac-Man Fever", "Pac-Man World 3", "Pairs: Love & War", "Parappa the Rapper 2", "Phantasy Star Generation 1", "Phantasy Star Generation 2", "Pinball Hall of Fame: The Gottlieb Collection", "Pirates of the Caribbean: The Legend of Jack Sparrow", "Pitfall: The Lost Expedition", "Playboy: The Mansion", "Pool Paradise", "Power Rangers: Dino Thunder", "Power Rangers: Super Legends", "Primal", "Pro Evolution Soccer", "Pro Evolution Soccer 2", "Pro Evolution Soccer 3", "Pro Evolution Soccer 4", "Pro Evolution Soccer 5", "Pro Evolution Soccer 6", "Pro Evolution Soccer 2008", "Pro Evolution Soccer 2009", "Pro Evolution Soccer 2010", "Pro Evolution Soccer 2011", "Pro Evolution Soccer 2012", "Pro Evolution Soccer 2013", "Pro Evolution Soccer 2014", "Project Snowblind", "Pump It Up: Exceed", "Punisher", "Pyro", "Quake III Revolution", "R-Type Final", "RAD: Robot Alchemic Drive", "Rally Championship", "Rampage: Total Destruction", "Rayman Arena", "Reign of Fire", "Resident Evil Survivor 2 Code: Veronica", "Rise of Honor", "Rise of the Kasai", "River King: A Wonderful Journey", "Robotech: Battlecry", "Robotech: Invasion", "Rock Band", "Rock Band 2", "Rocket Power: Beach Bandits", "Rocky", "Rocky Legends", "Rogue Ops", "RollerCoaster World", "Romance of the Three Kingdoms VII", "Romance of the Three Kingdoms VIII", "Romance of the Three Kingdoms IX", "Romance of the Three Kingdoms X", "Romancing SaGa", "Rugrats: Royal Ransom", "Rumble Racing", "Rune", "S.L.A.I.: Steel Lancer Arena International", "Sacred Dogs", "Samurai Champloo: Sidetracked", "Samurai Warriors", "Samurai Warriors 2", "Samurai Warriors 2: Empires", "San Francisco Rush 2049", "Saturday Night Speedway", "Scooby-Doo! Mystery Mayhem", "Scooby-Doo! Night of 100 Frights", "Scooby-Doo! Unmasked", "Scorpion King: Rise of the Akkadian", "Secret Weapons Over Normandy", "Sega Classics Collection", "Sega Soccer Slam", "Sega Superstars", "Sega Superstars Tennis", "Shadow Hearts", "Shadow Hearts: Covenant", "Shadow Hearts: From the New World", "Shadow of Rome", "Shaman King: Power of Spirit", "Shark Tale", "Shaun Palmer's Pro Snowboarder", "Sheep Raider", "ShellShock: Nam '67", "Shenmue II", "Shin Megami Tensei: Digital Devil Saga", "Shin Megami Tensei: Digital Devil Saga 2", "Shin Megami Tensei: Nocturne", "Shox", "Shrek SuperSlam", "Shrek the Third", "Simpsons Game", "Simpsons: Hit & Run", "Sims", "Sims 2", "Sims 2: Castaway", "Sims 2: Pets", "Sims Bustin' Out", "Sinbad: Legend of the Seven Seas", "Skate Attack", "Sky Odyssey", "SmackDown! Shut Your Mouth", "SmackDown! Here Comes the Pain", "SmackDown! vs. Raw", "SmackDown! vs. Raw 2006", "SmackDown vs. Raw 2007", "SmackDown vs. Raw 2008", "SmackDown vs. Raw 2009", "SmackDown vs. Raw 2010", "SmackDown vs. Raw 2011", "Smarty Pants", "Sniper Elite", "SOCOM II U.S. Navy SEALs", "SOCOM 3 U.S. Navy SEALs", "SOCOM: U.S. Navy SEALs Combined Assault", "Sonic Gems Collection", "Sonic Mega Collection Plus", "Space Channel 5: Special Edition", "Spawn: Armageddon", "Spectrobes", "Speed Racer", "Splashdown", "Splashdown: Rides Gone Wild", "SpyHunter", "SpyHunter 2", "The Legend of Spyro: The Eternal Night", "The Legend of Spyro: Dawn of the Dragon", "SSX", "SSX On Tour", "Star Trek: Shattered Universe", "Star Trek: Voyager - Elite Force", "Star Wars: Bounty Hunter", "Star Wars: Jedi Starfighter", "Star Wars: Racer Revenge", "Star Wars Starfighter", "Star Wars: The Clone Wars", "State of Emergency", "State of Emergency 2", "Steambot Chronicles", "Street Fighter EX3", "Street Hoops", "Strike Force Bowling", "Stubbs the Zombie in Rebel Without a Pulse", "Stuntman", "Stuntman: Ignition", "Suikoden IV", "Summoner", "Summoner 2", "Super Bust-A-Move", "Super Bust-A-Move 2", "Super Monkey Ball Adventure", "Super Monkey Ball Deluxe", "Surfing H3O", "Swashbucklers: Blue vs. Grey", "Sword of the Samurai", "Tak and the Power of Juju", "Tak 2: The Staff of Dreams", "Tak: The Great Juju Challenge", "Teen Titans", "Teenage Mutant Ninja Turtles 3: Mutant Nightmare", "Teenage Mutant Ninja Turtles: Smash-Up", "Terminator 3: Rise of the Machines", "Terminator 3: The Redemption", "Terminator Dawn of Fate", "Test Drive", "Test Drive: Eve of Destruction", "Tetris Worlds", "The Ant Bully", "The Bard's Tale", "The Bouncer", "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe", "The Da Vinci Code", "The Dog Island", "The Dukes of Hazzard: Return of the General Lee", "The Fast and the Furious", "The Grim Adventures of Billy & Mandy", "The Hobbit", "The Hulk", "The Italian Job", "The Mark of Kri", "The Matrix: Path of Neo", "The Mummy: The Tomb of the Dragon Emperor", "The Nightmare Before Christmas: Oogie's Revenge", "The Polar Express", "The Punisher", "The Red Star", "The Sims", "The Sims 2", "The Sniper 2", "The Sopranos: Road to Respect", "The Thing", "The Wild West", "The X-Files: Resist or Serve", "Theme Park Roller Coaster", "Tiger Woods PGA Tour 2002", "Tiger Woods PGA Tour 2003", "Tiger Woods PGA Tour 2004", "Tiger Woods PGA Tour 2005", "Tiger Woods PGA Tour 06", "Tiger Woods PGA Tour 07", "Tiger Woods PGA Tour 08", "TNMT", "Tokyo Xtreme Racer 3", "Tokyo Xtreme Racer: Drift", "Tokyo Xtreme Racer: Drift 2", "Tom Clancy's Ghost Recon", "Tom Clancy's Ghost Recon: Jungle Storm", "Tom Clancy's Ghost Recon 2", "Tom Clancy's Rainbow Six 3", "Tom Clancy's Rainbow Six: Lockdown", "Tony Hawk's Downhill Jam", "Tony Hawk's Project 8", "Tony Hawk's Proving Ground", "Top Gun: Combat Zones", "Transformers", "Transformers: Revenge of the Fallen", "1942", "24 The Game", "50 Cent Bulletproof", "Ace Combat 4 Shattered Skies", "Ace Combat 5 The Unsung War", "Ace Combat Zero The Belkan War", "Aliens vs Predator Extinction", "Animaniacs The Great Edgar Hunt", "Ape Escape Pumped and Primed", "Arc the Lad End of Darkness", "Arc the Lad Twilight of the Spirits", "Armored Core 2 Another Age", "Armored Core Last Raven", "Armored Core Nexus", "Armored Core Nine Breaker", "Army Men Air Attack 2", "Army Men RTS", "Army Men Sarge's War", "Asterix and Obelix XXL", "Asterix and Obelix XXL 2", "Atelier Iris Eternal Mana", "Atelier Iris 2 The Azoth of Destiny", "Atelier Iris 3 Grand Phantasm", "Avatar The Last Airbender", "Avatar The Last Airbender The Burning Earth", "Backyard Wrestling Don't Try This at Home", "Backyard Wrestling 2", "Bad Boys Miami Takedown", "Baldur's Gate Dark Alliance", "Baldur's Gate Dark Alliance II", "Batman Rise of Sin Tzu", "Batman Vengeance", "Battlefield 2 Modern Combat", "Ben 10 Alien Force", "Ben 10 Protector of Earth", "Ben 10 Ultimate Alien Cosmic Destruction", "Beyond Good and Evil", "Black and Bruised", "Bleach Blade Battlers", "Bleach Blade Battlers 2nd", "Bratz Forever Diamondz", "Bratz Rock Angelz", "Brothers in Arms Earned in Blood", "Brothers in Arms Road to Hill 30", "Buffy the Vampire Slayer Chaos Bleeds", "Burnout 2 Point of Impact", "Burnout 3 Takedown", "Buzz The Hollywood Quiz", "Buzz The Mega Quiz", "Buzz The Music Quiz", "Buzz The Sports Quiz", "Call of Duty 2 Big Red One", "Call of Duty Finest Hour", "Call of Duty World at War Final Fronts", "Capcom vs SNK 2", "Cars Mater-National Championship", "Casper Spirit Dimensions", "Castlevania Curse of Darkness", "Castlevania Lament of Innocence", "Champions Return to Arms", "Chronicles of Narnia Prince Caspian", "Chronicles of Narnia The Lion the Witch and the Wardrobe", "Code Lyoko Quest for Immortality", "Combat Elite WWII Paratroopers", "Conflict Desert Storm", "Conflict Desert Storm II", "Conflict Global Terror", "Conflict Vietnam", "Contra Shattered Soldier", "Crash Bandicoot The Wrath of Cortex", "Crash Mind over Mutant", "Curse The Eye of Isis", "Dead or Alive 2 Hardcore", "Def Jam Fight for NY", "Delta Force Black Hawk Down", "Destroy All Humans", "Destroy All Humans 2", "Deus Ex The Conspiracy", "Devil May Cry 3 Dante's Awakening", "Dirge of Cerberus Final Fantasy VII", "Disgaea Hour of Darkness", "Disgaea 2 Cursed Memories", "Disney Princess Enchanted Journey", "Dracula The Resurrection", "Dragon Ball Z Budokai", "Dragon Ball Z Budokai 2", "Dragon Ball Z Budokai 3", "Dragon Ball Z Budokai Tenkaichi", "Dragon Ball Z Budokai Tenkaichi 2", "Dragon Ball Z Budokai Tenkaichi 3", "Dragon Ball Z Infinite World", "Dragon Ball Z Sagas", "Dragon Quest VIII Journey of the Cursed King", "Driver Parallel Lines", "Dynasty Warriors Gundam 2", "Ecco the Dolphin Defender of the Future", "Ed Edd n Eddy The Mis-Edventures", "Egg Mania Eggstreme Madness", "Evil Dead A Fistful of Boomstick", "Evil Dead Regeneration"];
+
+var CACHE_KEY = "game_covers_v35_ai_boxarts";
+var AI_STORE_KEY = "game_covers_v35_ai_learner";
+var coverCache = {};
+var smartMemory = { good: {}, bad: {}, scores: {}, tried: {} };
+
+try {
+  Object.keys(localStorage).forEach(function(k){
+    if ((k.indexOf("game_covers_") === 0 || k.indexOf("v24_") === 0 || k.indexOf("v26_") === 0) && k !== CACHE_KEY && k !== AI_STORE_KEY) {
+      localStorage.removeItem(k);
+    }
+  });
+  coverCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+  var savedMem = JSON.parse(localStorage.getItem(AI_STORE_KEY) || "{}");
+  if (savedMem) {
+    smartMemory.good = savedMem.good || {};
+    smartMemory.bad = savedMem.bad || {};
+    smartMemory.scores = savedMem.scores || {};
+    smartMemory.tried = savedMem.tried || {};
+  }
+} catch(e){}
+
+function saveSmartCache(){
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(coverCache));
+    localStorage.setItem(AI_STORE_KEY, JSON.stringify(smartMemory));
+  } catch(e){}
+}
+
+function aiRecordFeedback(game, delta){
+  if (!game) return;
+  var url = smartMemory.good[game.id] || coverCache[game.id];
+  if (!url) return;
+  smartMemory.scores[url] = (smartMemory.scores[url] || 0) + delta;
+  if (smartMemory.scores[url] <= -3) {
+    smartMemory.bad[url] = 1;
+    delete smartMemory.good[game.id];
+    delete coverCache[game.id];
+  }
+  saveSmartCache();
+}
+
+function detectCategories(name){
+  var s = String(name).toLowerCase();
+  var cats = [];
+  var isHorror = /resident evil|silent hill|dead space|evil within|alien: isolation|alan wake|alone in the dark|f\.e\.a\.r\.|condemned|left 4 dead|dead rising|dead island|manhunt|fatal frame|rule of rose|haunting ground|clock tower|siren|obscure|cold fear|suffering|undead nightmare|outlast|zombie/.test(s);
+  var isRacing = /forza|need for speed|burnout|split\/second|blur|driver|test drive|project gotham|grid|dirt|f1 |wrc|mx vs\.|pure|fuel|ridge racer|gran turismo|midnight club|juiced|crazy taxi|outrun|flatout|downhill|ssx|tony hawk|skate|nitro kart|tag team racing|atv offroad|twisted metal/.test(s);
+  var isFighting = /mortal kombat|injustice|street fighter|tekken|soulcalibur|dead or alive|marvel vs\. capcom|capcom vs\. snk|blazblue|king of fighters|dragon ball|naruto|one piece|bleach|saint seiya|wwe|ufc|fight night|mma|def jam|virtua fighter|bloody roar|guilty gear/.test(s);
+  var isFamily = /minecraft|terraria|lego|rayman|sonic|crash|spyro|toy story|cars|kung fu panda|ice age|ben 10|spongebob|simpsons|shrek|incredibles|pac-man|klonoa|ape escape|viva piñata|banjo-kazooie|overcooked|plants vs\. zombies|ratchet|jak and daxter|sly cooper|metal slug/.test(s);
+  var isAction = /gta|grand theft auto|red dead|bully|l\.a\. noire|max payne|assassin|batman|far cry|crysis|bioshock|borderlands|battlefield|medal of honor|rainbow six|ghost recon|splinter cell|saints row|sleeping dogs|watch dogs|mafia|just cause|mercenaries|saboteur|crackdown|prototype|red faction|metal gear|devil may cry|bayonetta|ninja gaiden|dante's inferno|castlevania|darksiders|prince of persia|tomb raider|hitman|dishonored|god of war|onimusha|god hand|tenchu|syphon filter|warriors|scarface|godfather|true crime|black|timesplitters|killzone|socom|star wars|half-life|spider-man|hulk|x-men|marvel|deadpool|transformers|army of two|contra|halo|gears of war|call of duty/.test(s);
+  var isAdventure = /elder scrolls|fallout|mass effect|dragon age|witcher|dark souls|dragon's dogma|fable|diablo|risen|portal|shadow of the colossus|ico|okami|beyond good|final fantasy|kingdom hearts|dragon quest|persona|shin megami|dark cloud|rogue galaxy|tales of|star ocean|suikoden|lord of the rings|yu-gi-oh|walking dead|wolf among us/.test(s);
+  var isMulti = isFighting || isRacing || /halo|gears of war|call of duty|borderlands|left 4 dead|portal 2|castle crashers|fifa|pes|world cup|champions league|nba|top spin|virtua tennis|madden|army of two|lost planet|obscure|timesplitters|conflict|battlefront|ultimate alliance|x-men legends|overcooked|metal slug|contra/.test(s);
+
+  if (isAction) cats.push("action");
+  if (isHorror) cats.push("horror");
+  if (isFamily) cats.push("family");
+  if (isMulti) cats.push("multi");
+  if (isRacing) cats.push("racing");
+  if (isFighting) cats.push("fighting");
+  if (isAdventure) cats.push("adventure");
+  if (!cats.length) cats.push("action");
+  return cats;
+}
+
+var CAT_LABELS = {
+  all: "كل التصنيفات",
+  action: "أكشن",
+  horror: "رعب",
+  family: "عائلي",
+  multi: "مالتي بلاير / بجوج",
+  racing: "سباقات",
+  fighting: "قتال ومصارعة",
+  adventure: "مغامرات وألغاز"
+};
+
+var GAMES = X.map(function(n){ return {id:"x:"+n, n:n, c:"x", cats:detectCategories(n)}; })
+  .concat(P.map(function(n){ return {id:"p:"+n, n:n, c:"p", cats:detectCategories(n)}; }));
+
+var state = {f:"all", cat:"all", q:"", limit:60};
+var cart = [];
+var currentRows = [];
+
+var grid = document.getElementById("grid");
+var count = document.getElementById("count");
+var moreWrap = document.getElementById("moreWrap");
+var moreBtn = document.getElementById("moreBtn");
+var showAllBtn = document.getElementById("showAllBtn");
+var toastEl = document.getElementById("toast");
+var cartDrawer = document.getElementById("cartDrawer");
+var cartList = document.getElementById("cartList");
+var cartCountEl = document.getElementById("cartCount");
+var drawerCountEl = document.getElementById("drawerCount");
+var mainWaBtn = document.getElementById("mainWaBtn");
+var drawerWaBtn = document.getElementById("drawerWaBtn");
+var cartTrigger = document.getElementById("openCartBtn");
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 1500);
+}
+
+function hue(s){ var h=0; for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%360; return h; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function sysLabel(c){ return c === "x" ? "Xbox 360" : "PS2"; }
+function stripParens(name){ return String(name || "").replace(/\s*\([^)]*\)/g, "").trim(); }
+
+function normalizeTitle(s){
+  return stripParens(s)
+    .toLowerCase()
+    .replace(/^gta/i, "grand theft auto")
+    .replace(/^pes/i, "pro evolution soccer")
+    .replace(/&/g, " and ")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b(the|edition|remastered|hd|collection|special|goty|game of the year)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function singleGameWaUrl(g){
+  var txt = "سلام، بغيت تحميل هاد اللعبة:\n- " + g.n + " (" + sysLabel(g.c) + ")";
+  return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(txt);
+}
+
+function cartWaUrl(){
+  if (!cart.length) {
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("سلام، بغيت نشحن ألعاب Xbox 360 و PS2");
+  }
+  var lines = ["سلام، بغيت هاد الألعاب (" + cart.length + "):"];
+  cart.forEach(function(item, idx){
+    lines.push((idx + 1) + ". " + item.n + " [" + sysLabel(item.c) + "]");
+  });
+  return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+function syncCartUI(){
+  var n = cart.length;
+  cartCountEl.textContent = n;
+  drawerCountEl.textContent = n;
+  cartTrigger.classList.toggle("has-items", n > 0);
+  var url = cartWaUrl();
+  mainWaBtn.href = url;
+  drawerWaBtn.href = url;
+
+  var selectedIds = new Set(cart.map(function(i){ return i.id; }));
+  grid.querySelectorAll(".card").forEach(function(card){
+    var gid = card.dataset.id;
+    var isSel = selectedIds.has(gid);
+    card.classList.toggle("selected", isSel);
+    var addBtn = card.querySelector(".act-btn.add");
+    if (addBtn) {
+      addBtn.classList.toggle("active", isSel);
+      addBtn.textContent = isSel ? "✓ فـ السلة" : "+ سلة";
+    }
+  });
+
+  if (!cart.length) {
+    cartList.innerHTML = '<div class="empty">السلة خاوية دابا. ورك على "+ سلة" في أي لعبة باش تجمعها هنا.</div>';
+  } else {
+    cartList.innerHTML = cart.map(function(item, idx){
+      return '<div class="cart-item">'
+        + '<div class="cart-item-info">'
+        + '<span class="cart-item-name">' + (idx + 1) + '. ' + esc(item.n) + '</span>'
+        + '<span class="cart-item-sys">' + sysLabel(item.c) + '</span>'
+        + '</div>'
+        + '<button class="remove-btn" type="button" data-remove="' + esc(item.id) + '">حذف</button>'
+        + '</div>';
+    }).join("");
+  }
+}
+
+function toggleCartItem(game){
+  var idx = cart.findIndex(function(i){ return i.id === game.id; });
+  if (idx > -1) {
+    cart.splice(idx, 1);
+    showToast("تحيدات من السلة: " + game.n);
+  } else {
+    cart.push({id: game.id, n: game.n, c: game.c});
+    showToast("تزادت فـ السلة: " + game.n);
+  }
+  syncCartUI();
+}
+
+var X360_INDEX_PROMISE = null;
+var PS2_INDEX_PROMISE = null;
+var LIBRETRO_PROMISES = {};
+
+function loadX360Index(){
+  if (!X360_INDEX_PROMISE) {
+    X360_INDEX_PROMISE = fetch("https://raw.githubusercontent.com/xenia-manager/x360db/main/games.json")
+      .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+      .then(function(rows){
+        var map = {};
+        (Array.isArray(rows) ? rows : []).forEach(function(row){
+          if (row && row.title && row.boxart) {
+            var key = normalizeTitle(row.title);
+            if (key && !map[key]) map[key] = row.boxart;
+          }
+        });
+        return map;
+      })
+      .catch(function(){ X360_INDEX_PROMISE = null; return {}; });
+  }
+  return X360_INDEX_PROMISE;
+}
+
+function loadPS2Index(){
+  if (!PS2_INDEX_PROMISE) {
+    PS2_INDEX_PROMISE = fetch("https://raw.githubusercontent.com/PCSX2/pcsx2/master/bin/resources/GameIndex.yaml")
+      .then(function(r){ if(!r.ok) throw new Error(); return r.text(); })
+      .then(function(yaml){
+        var map = {};
+        var re = /^([A-Z0-9]+-[A-Z0-9]+):[^\n]*\n(?:[ \t]+[^\n]*\n)*?[ \t]+name:[ \t]*["']?([^"'#\n]+)["']?/gm;
+        var m;
+        while ((m = re.exec(yaml)) !== null) {
+          var key = normalizeTitle(m[2]);
+          if (key && !map[key]) {
+            map[key] = "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/" + m[1] + ".jpg";
+          }
+        }
+        return map;
+      })
+      .catch(function(){ PS2_INDEX_PROMISE = null; return {}; });
+  }
+  return PS2_INDEX_PROMISE;
+}
+
+function loadLibretroIndex(sysCode){
+  if (LIBRETRO_PROMISES[sysCode]) return LIBRETRO_PROMISES[sysCode];
+  var repo = sysCode === "x" ? "Microsoft_-_Xbox_360" : "Sony_-_PlayStation_2";
+  var url = "https://api.github.com/repos/libretro-thumbnails/" + repo + "/git/trees/master?recursive=1";
+  LIBRETRO_PROMISES[sysCode] = fetch(url, {headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+    .then(function(data){
+      var map = {};
+      var prefix = "Named_Boxarts/";
+      (data.tree || []).forEach(function(item){
+        if (item.type === "blob" && item.path.indexOf(prefix) === 0 && /\.(png|jpe?g|webp)$/i.test(item.path)) {
+          var rawFile = item.path.slice(prefix.length);
+          var cleanName = rawFile.replace(/\.(png|jpe?g|webp)$/i, "");
+          var key = normalizeTitle(cleanName);
+          if (key && !map[key]) {
+            map[key] = "https://raw.githubusercontent.com/libretro-thumbnails/" + repo + "/master/Named_Boxarts/" + encodeURIComponent(rawFile);
+          }
+        }
+      });
+      return map;
+    })
+    .catch(function(){ LIBRETRO_PROMISES[sysCode] = null; return {}; });
+  return LIBRETRO_PROMISES[sysCode];
+}
+
+function findBestInMap(map, gameName){
+  if (!map) return "";
+  var wanted = normalizeTitle(gameName);
+  if (!wanted) return "";
+  if (map[wanted]) return map[wanted];
+
+  var keys = Object.keys(map);
+  var bestUrl = "";
+  var bestScore = 0;
+  var wTokens = wanted.split(" ").filter(Boolean);
+
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf(wanted) === 0 || wanted.indexOf(k) === 0) {
+      var diff = Math.abs(k.length - wanted.length);
+      var sc = 92 - Math.min(20, diff);
+      if (sc > bestScore) { bestScore = sc; bestUrl = map[k]; }
+    } else if (wTokens.length >= 2) {
+      var kTokens = k.split(" ").filter(Boolean);
+      var hit = wTokens.filter(function(t){ return kTokens.indexOf(t) > -1; }).length;
+      if (hit === wTokens.length && Math.abs(kTokens.length - wTokens.length) <= 2) {
+        var sc2 = 85 - Math.abs(kTokens.length - wTokens.length) * 3;
+        if (sc2 > bestScore) { bestScore = sc2; bestUrl = map[k]; }
+      }
+    }
+  }
+  return bestScore >= 78 ? bestUrl : "";
+}
+
+function generateTitleVariants(name){
+  var base = stripParens(name);
+  var vars = [base];
+  var v1 = base.replace(/^GTA:\s*/i, "Grand Theft Auto: ")
+               .replace(/^GTA\s+/i, "Grand Theft Auto ")
+               .replace(/^PES\s+/i, "Pro Evolution Soccer ");
+  if (v1 !== base) vars.push(v1);
+  var v2 = v1.replace(/[:\-–—]/g, " ").replace(/\s+/g, " ").trim();
+  if (v2 && vars.indexOf(v2) === -1) vars.push(v2);
+  var v3 = v2.replace(/\b(II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII)\b/g, function(m){
+    var mapRom = {"II":"2","III":"3","IV":"4","V":"5","VI":"6","VII":"7","VIII":"8","IX":"9","X":"10","XI":"11","XII":"12","XIII":"13"};
+    return mapRom[m] || m;
+  });
+  if (v3 && vars.indexOf(v3) === -1) vars.push(v3);
+  return vars;
+}
+
+function buildDirectBoxartFallbacks(game){
+  var variants = generateTitleVariants(game.n);
+  var urls = [];
+  var repoPath = game.c === "x" ? "Microsoft%20-%20Xbox%20360" : "Sony%20-%20PlayStation%202";
+  var ghRepo = game.c === "x" ? "Microsoft_-_Xbox_360" : "Sony_-_PlayStation_2";
+  variants.forEach(function(v){
+    var libretroName = v.replace(/&/g, "_").replace(/[\/:*?"<>|]/g, "_");
+    var enc = encodeURIComponent(libretroName);
+    urls.push("https://thumbnails.libretro.com/" + repoPath + "/Named_Boxarts/" + enc + ".png");
+    urls.push("https://raw.githubusercontent.com/libretro-thumbnails/" + ghRepo + "/master/Named_Boxarts/" + enc + ".png");
+  });
+  return urls;
+}
+
+async function resolveCandidateList(game){
+  var candidates = [];
+  var seen = {};
+  function pushCand(u){
+    if (!u || smartMemory.bad[u] || seen[u]) return;
+    seen[u] = 1;
+    candidates.push(u);
+  }
+
+  if (smartMemory.good[game.id]) pushCand(smartMemory.good[game.id]);
+  if (coverCache[game.id]) pushCand(coverCache[game.id]);
+
+  var variants = generateTitleVariants(game.n);
+  if (game.c === "x") {
+    var xMap = await loadX360Index();
+    variants.forEach(function(v){ pushCand(findBestInMap(xMap, v)); });
+    var lMapX = await loadLibretroIndex("x");
+    variants.forEach(function(v){ pushCand(findBestInMap(lMapX, v)); });
+  } else {
+    var pMap = await loadPS2Index();
+    variants.forEach(function(v){ pushCand(findBestInMap(pMap, v)); });
+    var lMapP = await loadLibretroIndex("p");
+    variants.forEach(function(v){ pushCand(findBestInMap(lMapP, v)); });
+  }
+
+  buildDirectBoxartFallbacks(game).forEach(pushCand);
+
+  candidates.sort(function(a, b){
+    return (smartMemory.scores[b] || 0) - (smartMemory.scores[a] || 0);
+  });
+  return candidates;
+}
+
+async function resolveCoverUrl(game){
+  var list = await resolveCandidateList(game);
+  return list.length ? list[0] : "";
+}
+
+function tryNextCandidate(card, game, candidates, idx){
+  if (!candidates || idx >= candidates.length) {
+    if (card) card.classList.add("noimg");
+    return;
+  }
+  var src = candidates[idx];
+  if (!src || smartMemory.bad[src]) {
+    tryNextCandidate(card, game, candidates, idx + 1);
+    return;
+  }
+
+  var existing = card.querySelector("img");
+  if (existing) existing.remove();
+
+  var img = document.createElement("img");
+  img.src = src;
+  img.alt = game.n;
+  img.decoding = "async";
+  img.onload = function(){
+    var ratio = this.naturalWidth / Math.max(1, this.naturalHeight);
+    if (this.naturalWidth < 90 || this.naturalHeight < 100 || ratio > 1.32 || ratio < 0.42) {
+      smartMemory.bad[src] = 1;
+      delete coverCache[game.id];
+      delete smartMemory.good[game.id];
+      saveSmartCache();
+      this.remove();
+      tryNextCandidate(card, game, candidates, idx + 1);
+      return;
+    }
+    coverCache[game.id] = src;
+    smartMemory.good[game.id] = src;
+    smartMemory.scores[src] = (smartMemory.scores[src] || 0) + 1;
+    saveSmartCache();
+    card.classList.remove("noimg");
+  };
+  img.onerror = function(){
+    smartMemory.bad[src] = 1;
+    smartMemory.scores[src] = (smartMemory.scores[src] || 0) - 2;
+    delete coverCache[game.id];
+    delete smartMemory.good[game.id];
+    saveSmartCache();
+    this.remove();
+    tryNextCandidate(card, game, candidates, idx + 1);
+  };
+  card.insertBefore(img, card.firstChild);
+}
+
+function attachCoverToCard(card, game, src){
+  if (!card || !src || smartMemory.bad[src]) {
+    if (card) card.classList.add("noimg");
+    return;
+  }
+  tryNextCandidate(card, game, [src], 0);
+}
+
+function loadCardCover(card, game){
+  if (!card || !game) return;
+  var cached = smartMemory.good[game.id] || coverCache[game.id] || "";
+  if (cached && !smartMemory.bad[cached]) {
+    attachCoverToCard(card, game, cached);
+    return;
+  }
+  if (card.dataset.fetching === "1") return;
+  card.dataset.fetching = "1";
+
+  resolveCandidateList(game).then(function(list){
+    card.dataset.fetching = "0";
+    if (list && list.length) {
+      tryNextCandidate(card, game, list, 0);
+    } else {
+      card.classList.add("noimg");
+    }
+  }).catch(function(){
+    card.dataset.fetching = "0";
+    card.classList.add("noimg");
+  });
+}
+
+var observer = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if (entry.isIntersecting) {
+      observer.unobserve(entry.target);
+      var idx = parseInt(entry.target.dataset.idx, 10);
+      if (currentRows[idx]) loadCardCover(entry.target, currentRows[idx]);
+    }
+  });
+}, {rootMargin: "400px 0px"}) : null;
+
+function searchText(s){
+  return String(s || "").toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9؀-ۿ]+/g, " ")
+    .replace(/\b(grand theft auto)\b/g, "gta")
+    .replace(/\b(pro evolution soccer)\b/g, "pes")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function gameMatchesSearch(game, query){
+  if (!query) return true;
+  var n = searchText(game.n), q = searchText(query);
+  if (n.indexOf(q) > -1) return true;
+  var aliases = {
+    "gta": "grand theft auto",
+    "san andreas": "gta san andreas",
+    "vice city": "gta vice city",
+    "pes": "pro evolution soccer",
+    "wwe": "smackdown vs raw",
+    "dbz": "dragon ball z"
+  };
+  if (aliases[q] && n.indexOf(searchText(aliases[q])) > -1) return true;
+  var terms = q.split(" ").filter(Boolean);
+  return terms.length > 0 && terms.every(function(t){ return n.indexOf(t) > -1; });
+}
+
+function render(){
+  var q = state.q.trim();
+  currentRows = GAMES.filter(function(g){
+    return (state.f === "all" || state.f === g.c) &&
+           (state.cat === "all" || g.cats.indexOf(state.cat) > -1) &&
+           gameMatchesSearch(g, q);
+  });
+
+  count.textContent = currentRows.length + " لعبة متوفرة" + (state.cat !== "all" ? " — " + (CAT_LABELS[state.cat] || state.cat) : "");
+  var visible = currentRows.slice(0, state.limit);
+
+  if (!visible.length) {
+    grid.innerHTML = '<div class="empty">ما لقينا حتى لعبة بهاد السمية. جرب سمية أخرى أو تواصل معنا على واتساب.</div>';
+    moreWrap.style.display = "none";
+    return;
+  }
+
+  var selectedIds = new Set(cart.map(function(i){ return i.id; }));
+
+  grid.innerHTML = visible.map(function(g, i){
+    var cached = smartMemory.good[g.id] || coverCache[g.id] || "";
+    if (smartMemory.bad[cached]) cached = "";
+    var isSel = selectedIds.has(g.id);
+    return '<div class="card ' + (g.c === "x" ? "xbox" : "ps2") + (cached ? "" : " noimg") + (isSel ? " selected" : "") + '" data-idx="' + i + '" data-id="' + esc(g.id) + '" style="--h:' + hue(g.n) + '">'
+      + (cached ? '<img src="' + esc(cached) + '" alt="' + esc(g.n) + '" decoding="async">' : '')
+      + '<span class="badge">' + sysLabel(g.c) + '</span>'
+      + '<div class="card-actions">'
+      + '<button class="act-btn info" type="button" data-action="info">قصة / يوتيوب</button>'
+      + '<button class="act-btn add' + (isSel ? " active" : "") + '" type="button" data-action="add">' + (isSel ? "✓ فـ السلة" : "+ سلة") + '</button>'
+      + '<a class="act-btn direct" href="' + singleGameWaUrl(g) + '" target="_blank" rel="noopener" style="text-decoration:none">واتساب</a>'
+      + '</div>'
+      + '<span class="t">' + esc(g.n) + '</span>'
+      + '</div>';
+  }).join("");
+
+  var cards = Array.from(grid.querySelectorAll(".card"));
+  cards.slice(0, 24).forEach(function(card){
+    var idx = parseInt(card.dataset.idx, 10);
+    if (visible[idx]) loadCardCover(card, visible[idx]);
+  });
+
+  if (observer) {
+    cards.slice(24).forEach(function(card){
+      observer.observe(card);
+    });
+  }
+
+  moreWrap.style.display = currentRows.length > state.limit ? "flex" : "none";
+}
+
+grid.addEventListener("click", function(e){
+  var card = e.target.closest(".card");
+  if (!card) return;
+  var game = GAMES.find(function(g){ return g.id === card.dataset.id; });
+  if (!game) return;
+
+  if (e.target.closest(".act-btn.direct")) return;
+  if (e.target.closest(".act-btn.info")) { openGameDetail(game); return; }
+  aiRecordFeedback(game, 1); toggleCartItem(game);
+});
+
+document.getElementById("openCartBtn").addEventListener("click", function(){
+  cartDrawer.classList.add("open");
+  cartDrawer.setAttribute("aria-hidden", "false");
+});
+document.getElementById("closeCartBtn").addEventListener("click", function(){
+  cartDrawer.classList.remove("open");
+  cartDrawer.setAttribute("aria-hidden", "true");
+});
+cartDrawer.addEventListener("click", function(e){
+  if (e.target === cartDrawer) {
+    cartDrawer.classList.remove("open");
+    cartDrawer.setAttribute("aria-hidden", "true");
+  }
+});
+cartList.addEventListener("click", function(e){
+  var rem = e.target.closest("[data-remove]");
+  if (!rem) return;
+  cart = cart.filter(function(i){ return i.id !== rem.dataset.remove; });
+  syncCartUI();
+});
+document.getElementById("clearCartBtn").addEventListener("click", function(){
+  cart = [];
+  syncCartUI();
+  showToast("تم تفريغ السلة");
+});
+
+var searchTimer = null;
+document.getElementById("q").addEventListener("input", function(e){
+  clearTimeout(searchTimer);
+  var val = e.target.value;
+  searchTimer = setTimeout(function(){
+    state.q = val;
+    state.limit = 60;
+    render();
+  }, 120);
+});
+
+document.getElementById("tabs").addEventListener("click", function(e){
+  var b = e.target.closest(".tab");
+  if (!b) return;
+  state.f = b.dataset.f;
+  state.limit = 60;
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", t === b); });
+  render();
+});
+
+document.getElementById("cats").addEventListener("click", function(e){
+  var b = e.target.closest(".cat-btn");
+  if (!b) return;
+  state.cat = b.dataset.cat;
+  state.limit = 60;
+  document.querySelectorAll(".cat-btn").forEach(function(t){ t.setAttribute("aria-pressed", t === b); });
+  render();
+});
+
+moreBtn.addEventListener("click", function(){
+  state.limit += 60;
+  render();
+});
+
+showAllBtn.addEventListener("click", function(){
+  state.limit = currentRows.length;
+  render();
+});
+
+// دالة الاختيار العشوائي
+document.getElementById("randomPickBtn").addEventListener("click", function(){
+  // نختارو لعبة من القائمة لي كاينة دابا (بعد الفلترة)
+  var pool = currentRows.length ? currentRows : GAMES;
+  var randomGame = pool[Math.floor(Math.random() * pool.length)];
+  
+  // كنزيدوها للسلة أوتوماتيكيا
+  var idx = cart.findIndex(function(i){ return i.id === randomGame.id; });
+  if (idx === -1) {
+    cart.push({id: randomGame.id, n: randomGame.n, c: randomGame.c});
+    syncCartUI();
+    showToast("🎲 تزادت فـ السلة: " + randomGame.n);
+  } else {
+    showToast("🎲 هاد اللعبة راه فـ السلة: " + randomGame.n);
+  }
+  
+  // كنفتحو نافذة التفاصيل باش يشوف الغلاف
+  openGameDetail(randomGame);
+});
+
+var STORY_OVERRIDES = {
+  "halo 3": "قصة خيال علمي حربية تكمل صراع الماستر شيف لحماية الأرض والبشرية من تحالف الكوفيننت والخطر المتصاعد للفلوود.",
+  "halo reach": "أحداث تسبق هالو 1 على كوكب Reach حيث تقاتل فرقة Noble Team دفاعاً عن الكوكب في معركة مصيرية.",
+  "gta iv": "قصة نيكو بيليك الذي يصل إلى Liberty City بحثاً عن الحلم الأمريكي ليجد نفسه غارقاً في عالم الجريمة والصفقات الخطيرة.",
+  "gta v": "ثلاث شخصيات تتقاطع حياتهم في Los Santos بين السرقات المنظمة وضغوط العصابات والأجهزة الأمنية.",
+  "gta: san andreas": "يعود كارل جونسون (CJ) إلى Los Santos بعد وفاة والدته ليعيد لم شمل عائلته وعصابته وسط مؤامرات الفساد.",
+  "gta: vice city": "صعود تومي فيرسيتي في عالم الجريمة والتجارة داخل مدينة Vice City المستوحاة من أجواء الثمانينات.",
+  "red dead redemption": "جون مارستون يُجبر على مطاردة أفراد عصابته السابقة لاستعادة عائلته مع نهاية عصر الغرب المتوحش.",
+  "god of war": "كريتوس المحارب الإسبارطي يخوض رحلة انتقام وتحدٍ ضد آلهة الأولمب لتغيير مصيره.",
+  "god of war ii": "بعد أن أصبح إله الحرب، يتعرض كريتوس للخيانة فيبدأ رحلة مليئة بالأساطير والجبابرة لتحدي القدر."
+};
+
+function buildGameStory(game){
+  var key = game.n.toLowerCase().trim();
+  if (STORY_OVERRIDES[key]) return STORY_OVERRIDES[key];
+  var sys = sysLabel(game.c);
+  var catText = (game.cats || []).map(function(c){ return CAT_LABELS[c] || c; }).join("، ");
+  return "لعبة " + game.n + " على جهاز " + sys + " ضمن تصنيف (" + catText + "). تقدم تجربة لعب متكاملة ومراحل متنوعة تناسب محبي هذا النوع من الألعاب.";
+}
+
+function buildYoutubeTrailerUrl(game){
+  var clean = stripParens(game.n) + " " + sysLabel(game.c) + " official trailer";
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(clean);
+}
+
+var detailModal = document.getElementById("detailModal");
+var detailTitleEl = document.getElementById("detailTitle");
+var detailMetaEl = document.getElementById("detailMeta");
+var detailStoryEl = document.getElementById("detailStory");
+var detailYtBtn = document.getElementById("detailYtBtn");
+var detailAddBtn = document.getElementById("detailAddBtn");
+var detailImageEl = document.getElementById("detailImage"); // العنصر الجديد للصورة
+var activeDetailGame = null;
+
+function openGameDetail(game){
+  activeDetailGame = game;
+  detailTitleEl.textContent = game.n;
+  var genre = (game.cats || []).map(function(c){ return CAT_LABELS[c] || c; }).join("، ");
+  detailMetaEl.textContent = "المنصة: " + sysLabel(game.c) + "  •  التصنيف: " + (genre || "متنوع");
+  detailStoryEl.textContent = buildGameStory(game) + "\n\nتقدر تشوف نتائج العرض الدعائي ومقاطع اللعب عبر زر يوتيوب، أو تزيد اللعبة للسلة وترسل الطلب مباشرة.";
+  detailYtBtn.href = buildYoutubeTrailerUrl(game);
+  
+  // جلب صورة اللعبة للنافذة
+  var cachedImg = smartMemory.good[game.id] || coverCache[game.id] || "";
+  if (cachedImg && !smartMemory.bad[cachedImg]) {
+    detailImageEl.src = cachedImg;
+    detailImageEl.style.display = "inline-block";
+  } else {
+    detailImageEl.style.display = "none";
+    resolveCoverUrl(game).then(function(url){
+      if (url && activeDetailGame && activeDetailGame.id === game.id) {
+        detailImageEl.src = url;
+        detailImageEl.style.display = "inline-block";
+      }
+    });
+  }
+  
+  var inCart = cart.some(function(i){ return i.id === game.id; });
+  detailAddBtn.textContent = inCart ? "✓ موجودة فـ السلة" : "+ إضافة للسلة";
+  detailModal.classList.add("open");
+  detailModal.setAttribute("aria-hidden", "false");
+}
+
+function closeGameDetail(){
+  detailModal.classList.remove("open");
+  detailModal.setAttribute("aria-hidden", "true");
+  activeDetailGame = null;
+}
+
+document.getElementById("closeDetailBtn").addEventListener("click", closeGameDetail);
+detailModal.addEventListener("click", function(e){ if (e.target === detailModal) closeGameDetail(); });
+detailAddBtn.addEventListener("click", function(){
+  if (!activeDetailGame) return;
+  toggleCartItem(activeDetailGame);
+  var inCart = cart.some(function(i){ return i.id === activeDetailGame.id; });
+  detailAddBtn.textContent = inCart ? "✓ موجودة فـ السلة" : "+ إضافة للسلة";
+});
+
+loadX360Index();
+loadPS2Index();
+syncCartUI();
+render();
+</script>
+</body>
+</html>
