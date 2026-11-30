@@ -1225,10 +1225,21 @@ document.getElementById("clearCartBtn").addEventListener("click", function(){
   showToast("تم تفريغ السلة");
 });
 
+var missingGameSearchTimer = null;
 document.getElementById("q").addEventListener("input", function(e){
   state.q = e.target.value;
   state.limit = 60;
   render();
+  if (missingGameSearchTimer) clearTimeout(missingGameSearchTimer);
+  var query = String(state.q || "").trim();
+  if (query.length >= 3) {
+    missingGameSearchTimer = setTimeout(function(){
+      var found = GAMES.some(function(g){
+        return (state.f === "all" || state.f === g.c) && gameMatchesSearch(g, query);
+      });
+      if (!found) discoverGameFromSearchQuery(query);
+    }, 900);
+  }
 });
 
 document.getElementById("tabs").addEventListener("click", function(e){
@@ -1365,18 +1376,14 @@ function autoHealSiteErrors(){
       return item && item.id && item.n && (item.c === "x" || item.c === "p");
     });
 
+    // V35: Never remove a successfully loaded cover based on URL heuristics.
+    // Some legitimate archive/CDN URLs do not contain the game's title.
+    // The image loader itself validates natural dimensions and handles real load errors.
     if (grid) {
-      grid.querySelectorAll(".card").forEach(function(card){
-        var gid = card.dataset.id;
-        var g = gameById[gid];
-        var img = card.querySelector("img");
-        if (img) {
-          var currentSrc = img.getAttribute("src") || "";
-          if (LEARNED_BAD_URLS[currentSrc.toLowerCase()] || !isStrictGameBoxOrCover(currentSrc, g ? g.n : img.getAttribute("alt") || "", "video game cover", g)) {
-            recordBadImageUrl(currentSrc, gid);
-            img.remove();
-            card.classList.add("noimg");
-          }
+      grid.querySelectorAll(".card img").forEach(function(img){
+        if (img.complete && img.naturalWidth > 0) {
+          var card = img.closest(".card");
+          if (card) card.classList.remove("noimg");
         }
       });
     }
@@ -1389,7 +1396,7 @@ setInterval(function(){
 // V26: Direct box-art cover fetcher (IGDB/SteamGridDB/Moby/TheGamesDB/Wikidata/Commons/OpenLibrary-style fallback)
 // + strict Rayman box-cover visual ratio & portrait box-art filter + instant search auto-add
 
-var V26_CACHE_KEY = "game_covers_v33_x360db_https_rootfix";
+var V26_CACHE_KEY = "game_covers_v35_no_cover_flicker";
 var V26_CATALOG_KEY = "v26_learned_games_catalog";
 cacheKey = V26_CACHE_KEY;
 
@@ -1412,10 +1419,11 @@ function saveV26Catalog(){
 
 function isPortraitOrSquareBoxArt(w, h){
   if (!w || !h) return false;
-  if (w < 90 || h < 90) return false;
+  if (w < 70 || h < 90) return false;
   var ratio = w / h;
-  // Retail box covers like Rayman Legends are portrait or near-square (ratio around 0.55 to 1.25)
-  return ratio >= 0.48 && ratio <= 1.30;
+  // Use the same bounds as the preflight probe. Some genuine regional box scans
+  // are wider than a standard DVD scan; do not remove a successfully loaded cover.
+  return ratio >= 0.35 && ratio <= 1.40;
 }
 
 // Fetch box cover directly from Wikimedia Commons / Wikipedia / Openverse / DuckDuckGo-free public endpoints
@@ -1583,61 +1591,98 @@ resolveGameCover = async function(game){
   return found || "";
 };
 
+// V34 STABILITY FIX: keep successfully loaded covers visible; do not blacklist a URL
+// merely because one visitor had a temporary network/CDN failure.
 applyImg = function(card, name, src, game){
-  if (!src) { card.classList.add("noimg"); return; }
+  if (!card || !src || !card.isConnected) return;
+  if (game && card.dataset.id && card.dataset.id !== game.id) return;
+
   var existing = card.querySelector("img");
   if (existing && existing.getAttribute("src") === src) return;
   if (existing) existing.remove();
 
   var img = document.createElement("img");
-  img.src = src;
   img.alt = name;
-  img.loading = "eager";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
   img.onload = function(){
-    if (!isPortraitOrSquareBoxArt(this.naturalWidth, this.naturalHeight)) {
-      // Reject wide banners / tiny icons / mismatched proportions so cards keep clean Rayman-style box art
+    if (!card.isConnected || (game && card.dataset.id !== game.id)) return;
+    if (!this.naturalWidth || !this.naturalHeight ||
+        !isPortraitOrSquareBoxArt(this.naturalWidth, this.naturalHeight)) {
+      // Keep the URL available for future retry; don't poison shared cache.
       this.remove();
       card.classList.add("noimg");
       return;
     }
     card.classList.remove("noimg");
+    card.dataset.coverLoaded = "1";
   };
   img.onerror = function(){
+    if (!card.isConnected || (game && card.dataset.id !== game.id)) return;
     this.remove();
     card.classList.add("noimg");
+    card.dataset.coverLoaded = "0";
+    // Do not add the URL to LEARNED_BAD_URLS: network errors may be temporary.
+    if (game) {
+      delete coverCache[game.id];
+      try { localStorage.setItem(V26_CACHE_KEY, JSON.stringify(coverCache)); } catch(e){}
+    }
   };
+  img.src = src;
   card.insertBefore(img, card.firstChild);
 };
 
 fetchCover = function(card, game){
-  if (!card || !game) return;
-  if (IMG[game.n]) { applyImg(card, game.n, IMG[game.n], game); return; }
-  if (coverCache[game.id]) {
-    applyImg(card, game.n, coverCache[game.id], game);
+  if (!card || !game || !card.isConnected) return;
+  if (card.dataset.fetching === "1" || card.dataset.coverLoaded === "1") return;
+
+  var cached = IMG[game.n] || coverCache[game.id] ||
+    (LEARNED_GOOD_COVERS && LEARNED_GOOD_COVERS[game.id]) || "";
+  if (cached) {
+    applyImg(card, game.n, cached, game);
     return;
   }
-  // Empty string means an old failed lookup, not a permanent "no cover" result.
-  if (coverCache[game.id] === "") delete coverCache[game.id];
-  if (card.dataset.fetching === "1") return;
+
   card.dataset.fetching = "1";
   resolveGameCover(game).then(function(src){
     card.dataset.fetching = "0";
+    // Ignore late responses for cards replaced by a search/filter re-render.
+    if (!card.isConnected || card.dataset.id !== game.id) return;
     if (src) {
       coverCache[game.id] = src;
       try { localStorage.setItem(V26_CACHE_KEY, JSON.stringify(coverCache)); } catch(e){}
       applyImg(card, game.n, src, game);
     } else {
       delete coverCache[game.id];
-      try { localStorage.setItem(V26_CACHE_KEY, JSON.stringify(coverCache)); } catch(e){}
       card.classList.add("noimg");
     }
   }).catch(function(){
     card.dataset.fetching = "0";
-    card.classList.add("noimg");
+    if (card.isConnected && card.dataset.id === game.id) card.classList.add("noimg");
   });
 };
 
-// When user types a game in search and it's not found, fetch and add it immediately
+// V35: persist a discovered title in this visitor's browser catalog.
+function addLearnedGame(title, platform, coverUrl){
+  title = String(title || "").trim();
+  if (!title || (platform !== "x" && platform !== "p")) return null;
+  var id = platform + ":" + title;
+  var existing = GAMES.find(function(g){ return g.id === id || (g.c === platform && normalizeCoverTitle(g.n) === normalizeCoverTitle(title)); });
+  if (existing) return existing;
+  var item = {n:title, c:platform, cover:coverUrl || ""};
+  V26_LEARNED_GAMES.push(item);
+  if (coverUrl) LEARNED_GOOD_COVERS[id] = coverUrl;
+  GAMES.push({id:id, n:title, c:platform, cats:detectCategories(title)});
+  X = X || []; P = P || [];
+  if (platform === "x" && X.indexOf(title) < 0) X.push(title);
+  if (platform === "p" && P.indexOf(title) < 0) P.push(title);
+  saveV26Catalog();
+  return GAMES[GAMES.length - 1];
+}
+
+// Search external public catalogues when a visitor cannot find a game.
+// A title is only added locally after a cover URL is found and the image dimensions pass validation.
 discoverGameFromSearchQuery = async function(queryText){
   var raw = String(queryText || "").trim();
   if (raw.length < 2) return;
@@ -1662,6 +1707,10 @@ discoverGameFromSearchQuery = async function(queryText){
 
     var tempGame = { id: preferredSys + ":" + titleToAdd, n: titleToAdd, c: preferredSys, cats: detectCategories(titleToAdd) };
     var cov = await fetchDirectBoxCover(tempGame);
+    if (!cov || !(await probeRetailCover(cov))) {
+      showToast("ما لقيناش غلاف موثوق لهاد اللعبة؛ ما زدناهاش باش ما نعرضوش صورة غلط");
+      return;
+    }
     var added = addLearnedGame(titleToAdd, preferredSys, cov);
     if (added) {
       V26_LEARNED_GAMES.push({ n: added.n, c: added.c, cover: cov || "" });
